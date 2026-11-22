@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Myrrh House | Waxing, Skin &amp; Massage Studio (Demo)</title>
+<meta name="description" content="Demo website for a made-up Nairobi spa, built by Shaldan.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1f1b">
+<meta property="og:title" content="Myrrh House | Demo spa website by Shaldan">
+<meta property="og:description" content="See how your spa or salon could look online: price menu, gift vouchers and WhatsApp booking.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1f1b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23d9b862'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: dark emerald "evening spa" bands alternate with warm pearl bands; gold is used as light, never as fill-everywhere. */
+:root{
+  --noir:#0d1c18; --forest:#13302a; --emerald:#1d4639; --moss:#2a5a4b;
+  --gold:#c9a24a; --gold-hi:#f0d99a; --gold-lo:#8d6a24;
+  --gold-grad:linear-gradient(120deg,#8d6a24 0%,#d9b862 28%,#f6e5b0 50%,#c9a24a 72%,#8d6a24 100%);
+  --pearl:#fbf6f1; --blush:#f2e2da; --rose:#b77b6b; --ink:#18211e; --muted:#62706a; --line:#e7d9d0;
+  --cream-ink:#e9efe9; --cream-muted:#a9bcb4;
+  --display:"Cormorant Garamond", Georgia, serif; --body:"Manrope", system-ui, sans-serif;
+  --r:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--pearl);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+button{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(38px,6vw,64px)}
+h3{font-size:26px}
+.gold-text{background:var(--gold-grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+.lead{color:var(--muted);max-width:58ch;margin:16px 0 0;font-size:17px}
+section{padding-block:96px;scroll-margin-top:64px}
+@media (max-width:700px){section{padding-block:68px}}
+.dark{background:var(--noir);color:var(--cream-ink)}
+.dark .lead{color:var(--cream-muted)}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:14.5px;letter-spacing:.02em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-position .6s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold-grad);background-size:220% auto;color:#1b1406;box-shadow:0 10px 30px -12px rgba(201,162,74,.7)}
+.btn-gold:hover{background-position:right center;box-shadow:0 16px 36px -12px rgba(201,162,74,.85)}
+.btn-line{border-color:rgba(240,217,154,.45);color:var(--gold-hi);background:transparent}
+.btn-line:hover{background:rgba(240,217,154,.08)}
+.btn-dark{background:var(--noir);color:var(--gold-hi)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ico{width:18px;height:18px;flex:none}
+
+/* preview ribbon */
+.preview{background:#060d0b;color:#d9d2c6;font-size:12.5px;text-align:center;padding:8px 16px;letter-spacing:.02em}
+.preview b{color:var(--gold-hi);font-weight:700}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(13,28,24,.82);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(201,162,74,.22);color:var(--cream-ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:var(--display);font-size:32px;font-weight:600;text-decoration:none;letter-spacing:.02em;display:flex;align-items:baseline;gap:2px}
+.logo .v{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.logo small{font-family:var(--body);font-size:10px;letter-spacing:.3em;color:var(--cream-muted);margin-left:8px;font-weight:700}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:13.5px;font-weight:600;letter-spacing:.02em}
+.nav ul a{text-decoration:none;color:var(--cream-muted);transition:color .2s}.nav ul a:hover{color:var(--gold-hi)}
+.nav .btn{padding:11px 18px;font-size:13.5px}
+.burger{display:none;background:none;border:1px solid rgba(240,217,154,.35);color:var(--gold-hi);border-radius:12px;width:44px;height:44px;cursor:pointer}
+@media (max-width:900px){.nav ul{display:none}.burger{display:grid;place-items:center}.nav .btn.book-top{display:none}}
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(6,13,11,.96);display:flex;flex-direction:column;justify-content:center;padding:32px max(28px,env(safe-area-inset-left));gap:8px}
+.drawer[hidden]{display:none}
+.drawer a{font-family:var(--display);font-size:40px;color:var(--cream-ink);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(201,162,74,.15)}
+.drawer .close{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));background:none;border:1px solid rgba(240,217,154,.35);color:var(--gold-hi);border-radius:12px;width:44px;height:44px;font-size:22px;cursor:pointer}
+
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 85% -10%,rgba(201,162,74,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(183,123,107,.18),transparent 60%),var(--noir);color:var(--cream-ink);overflow:hidden;padding-block:84px 110px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+@media (max-width:920px){.hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding-block:60px 80px}}
+.hero h1{font-size:clamp(58px,10vw,124px);font-weight:500}
+.hero h1 .gold-text{animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:200% center}}
+.hero p.sub{font-size:18px;color:var(--cream-muted);max-width:46ch;margin:24px 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:46px;padding-top:28px;border-top:1px solid rgba(201,162,74,.2)}
+.stat b{display:block;font-family:var(--display);font-size:40px;font-weight:500;color:#fff;line-height:1}
+.stat span{font-size:12.5px;letter-spacing:.06em;color:var(--cream-muted)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.ornament{position:absolute;right:-120px;top:50%;width:520px;height:520px;transform:translateY(-50%);opacity:.5;pointer-events:none}
+@media (max-width:920px){.ornament{display:none}}
+.enter{animation:rise .9s var(--ease) both}
+.enter.d2{animation-delay:.12s}.enter.d3{animation-delay:.24s}.enter.d4{animation-delay:.36s}
+@keyframes rise{from{transform:translateY(16px)}}
+
+.offer{position:relative;border-radius:28px;padding:34px 30px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(240,217,154,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.offer::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:var(--gold-grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#1b1406;background:var(--gold-grad);border-radius:99px;padding:6px 12px}
+.offer h3{font-size:38px;color:#fff;margin:18px 0 10px}
+.offer p{color:var(--cream-muted);margin:0 0 22px;font-size:15px}
+.offer .price{font-family:var(--display);font-size:60px;line-height:1;color:var(--gold-hi)}
+.offer .price small{display:block;font-family:var(--body);font-size:13px;color:var(--cream-muted);margin-top:8px;letter-spacing:.04em}
+.offer .btn{margin-top:24px;width:100%}
+
+/* marquee */
+.marquee{background:var(--gold-grad);color:#1b1406;overflow:hidden;white-space:nowrap;font-family:var(--display);font-size:24px;font-style:italic;padding-block:14px}
+.marquee .track{display:inline-flex;gap:42px;animation:scroll 38s linear infinite;padding-left:42px}
+.marquee span::after{content:"✦";font-style:normal;font-size:14px;margin-left:42px;vertical-align:middle}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* menu */
+.menu-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 26px}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--forest);padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button[aria-selected="true"]{background:var(--noir);border-color:var(--noir);color:var(--gold-hi)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:780px){.menu-grid{grid-template-columns:1fr}}
+.item{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 20px;display:grid;grid-template-columns:1fr auto;gap:8px 18px;transition:border-color .25s,box-shadow .25s var(--ease),transform .25s var(--ease)}
+.item:hover{border-color:rgba(201,162,74,.6);box-shadow:0 24px 50px -30px rgba(13,28,24,.35);transform:translateY(-2px)}
+.item h3{color:var(--forest)}
+.item .amt{font-family:var(--display);font-size:26px;color:var(--forest);white-space:nowrap;font-variant-numeric:lining-nums}
+.item .amt.ask{font-family:var(--body);font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em;padding-top:8px}
+.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px}
+.item .badge{grid-column:1/-1;justify-self:start;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);background:var(--blush);border-radius:99px;padding:4px 10px}
+.item .acts{grid-column:1/-1;display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.add{border:1px solid var(--forest);background:transparent;color:var(--forest);border-radius:99px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:all .2s}
+.add[aria-pressed="true"]{background:var(--noir);color:var(--gold-hi);border-color:var(--noir)}
+.quick{font-size:13px;font-weight:800;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--gold)}
+.tbc{color:var(--gold);font-size:13px;vertical-align:super}
+.note{font-size:13px;color:var(--muted);margin-top:20px}
+
+/* bundle tray */
+.tray{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:45;width:min(640px,calc(100% - 24px));background:rgba(13,28,24,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--cream-ink);border:1px solid rgba(201,162,74,.4);border-radius:22px;padding:14px 14px 14px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transition:transform .45s var(--ease),visibility 0s .45s;visibility:hidden}
+.tray.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s var(--ease)}
+.tray .sum{flex:1;min-width:0}
+.tray .sum b{font-family:var(--display);font-size:26px;color:var(--gold-hi);font-weight:500}
+.tray .sum small{display:block;color:var(--cream-muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray .btn{padding:12px 18px;white-space:nowrap}
+.tray .clear{background:none;border:none;color:var(--cream-muted);cursor:pointer;font-size:12px;text-decoration:underline}
+
+/* finder */
+.finder{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+@media (max-width:900px){.finder{grid-template-columns:1fr;gap:32px}}
+.q{font-family:var(--display);font-size:30px;color:#fff;margin:0 0 18px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:480px){.choices{grid-template-columns:1fr}}
+.choice{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(240,217,154,.2);color:var(--cream-ink);border-radius:18px;padding:18px;cursor:pointer;transition:all .25s var(--ease)}
+.choice:hover{border-color:var(--gold);background:rgba(240,217,154,.06)}
+.choice[aria-pressed="true"]{border-color:var(--gold);background:rgba(240,217,154,.12)}
+.choice b{display:block;font-family:var(--display);font-size:24px;font-weight:500;color:#fff}
+.choice span{font-size:13.5px;color:var(--cream-muted)}
+.result{margin-top:26px;border-top:1px solid rgba(201,162,74,.25);padding-top:24px;display:grid;gap:12px}
+.rec{display:flex;justify-content:space-between;gap:16px;align-items:center;background:rgba(255,255,255,.05);border-radius:16px;padding:16px 18px}
+.rec b{font-family:var(--display);font-size:22px;font-weight:500;color:#fff}
+.rec small{display:block;color:var(--cream-muted);font-size:13px}
+.rec .amt{font-family:var(--display);font-size:22px;color:var(--gold-hi);white-space:nowrap}
+
+/* ritual */
+.ritual-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+@media (max-width:960px){.ritual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ritual-grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card .num{font-family:var(--display);font-size:46px;line-height:1}
+.card h3{color:var(--forest);margin:14px 0 8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+
+/* reviews */
+.rev-wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:center}
+@media (max-width:900px){.rev-wrap{grid-template-columns:1fr;gap:30px}}
+.big-score{font-family:var(--display);font-size:150px;line-height:.85;color:#fff}
+.quotes{display:grid;gap:16px}
+.quote{margin:0;padding:26px 28px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid rgba(201,162,74,.18)}
+.quote p{font-family:var(--display);font-size:clamp(22px,3vw,28px);line-height:1.25;margin:8px 0 12px;color:#fff;font-style:italic}
+.quote small{color:var(--cream-muted);letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(240,217,154,.3);color:var(--gold-hi);border-radius:99px;padding:6px 12px;font-size:13px}
+
+/* voucher + booking */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px;display:grid;gap:16px;align-content:start}
+.panel h3{font-size:36px;color:var(--forest)}
+.panel .lead{margin-top:0;font-size:15.5px}
+.voucher-card{position:relative;border-radius:22px;padding:26px;min-height:190px;color:#1b1406;background:var(--gold-grad);background-size:160% auto;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 50px -30px rgba(141,106,36,.8)}
+.voucher-card::after{content:"V";position:absolute;right:-6px;bottom:-60px;font-family:var(--display);font-style:italic;font-size:260px;line-height:1;opacity:.12}
+.voucher-card .vt{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.voucher-card .va{font-family:var(--display);font-size:52px;line-height:1}
+.voucher-card .vn{font-size:14px;font-weight:700}
+.amounts{display:flex;flex-wrap:wrap;gap:8px}
+.amounts button{border:1px solid var(--line);background:var(--pearl);color:var(--forest);border-radius:99px;padding:9px 14px;font-weight:800;font-size:13.5px;cursor:pointer}
+.amounts button[aria-pressed="true"]{background:var(--noir);color:var(--gold-hi);border-color:var(--noir)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+label{display:grid;gap:7px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+input,select{font:500 15.5px var(--body);letter-spacing:0;text-transform:none;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--pearl);color:var(--ink);width:100%}
+input:focus,select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(201,162,74,.2)}
+.form-note{font-size:13px;color:var(--muted);margin:0}
+
+/* branches */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.filters button{border:1px solid var(--line);background:#fff;color:var(--forest);border-radius:99px;padding:9px 16px;font-weight:700;font-size:13.5px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--noir);color:var(--gold-hi);border-color:var(--noir)}
+.br-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:22px}
+.br{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s}
+.br:hover{border-color:rgba(201,162,74,.6)}
+.br.flag{background:var(--noir);color:var(--cream-ink);border-color:var(--noir)}
+.br.flag h3{color:#fff}.br.flag .addr{color:var(--cream-muted)}.br.flag .tel{color:var(--gold-hi)}.br.flag .links a{color:var(--gold-hi)}
+.br .city{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.br h3{color:var(--forest);font-size:28px}
+.br .addr{color:var(--muted);font-size:14px;margin:0}
+.br .tel{font-weight:800;font-variant-numeric:tabular-nums;color:var(--forest);user-select:all;margin-top:4px}
+.br .links{display:flex;gap:16px;margin-top:10px;font-size:13.5px;font-weight:800}
+.br .links a{text-decoration:none;color:var(--forest);border-bottom:1px solid var(--gold)}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:20px}}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-family:var(--display);font-size:26px;color:var(--forest);list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(var(--gold),var(--gold)) center/10px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) center/1.5px 10px no-repeat;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:12px 0 0;max-width:62ch}
+
+/* insta band */
+.insta{text-align:center}
+.insta h2{color:#fff}
+.insta .btn{margin-top:28px}
+
+/* footer */
+footer{background:#060d0b;color:var(--cream-muted);padding-block:56px 120px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+@media (max-width:780px){footer .wrap{grid-template-columns:1fr}}
+footer h4{font-family:var(--display);font-weight:500;color:#fff;font-size:24px;margin:0 0 12px}
+footer a{color:var(--gold-hi);text-decoration:none}
+footer p{margin:0 0 6px}
+
+/* mobile action bar */
+.actionbar{display:none}
+@media (max-width:700px){
+  .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:44;padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(13,28,24,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(201,162,74,.3)}
+  .actionbar a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:12px 8px;font-weight:800;font-size:13.5px;text-decoration:none;color:var(--gold-hi);border:1px solid rgba(240,217,154,.3)}
+  .actionbar a.main{background:var(--gold-grad);color:#1b1406;border:none}
+  .tray{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+.fab{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:44;background:#25d366;color:#06301a;border-radius:99px;padding:14px 20px;font-weight:800;text-decoration:none;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+@media (max-width:700px){.fab{display:none}}
+body.tray-open .fab{display:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="preview">✦ <b>Demo website</b> built by Shaldan. Myrrh House is a made-up spa: prices, reviews and contacts are samples, and the buttons show what <b>your</b> customers would send you.</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Myrrh House home"><span class="v">M</span>yrrh<small>HOUSE</small></a>
+    <ul>
+      <li><a href="#menu">Treatments</a></li>
+      <li><a href="#finder">Find your treatment</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#gift">Gift vouchers</a></li>
+      <li><a href="#branches">Branches</a></li>
+    </ul>
+    <a class="btn btn-gold book-top" href="#book">Book now</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+</nav>
+<div class="drawer" id="drawer" hidden>
+  <button class="close" id="drawerClose" aria-label="Close menu">×</button>
+  <a href="#menu">Treatments</a><a href="#finder">Find your treatment</a><a href="#reviews">Reviews</a><a href="#gift">Gift vouchers</a><a href="#book">Book</a><a href="#branches">Branches</a><a href="#faq">FAQ</a>
+</div>
+
+<header class="hero grain" id="top">
+  <svg class="ornament" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d6a24"/><stop offset=".5" stop-color="#f6e5b0"/><stop offset="1" stop-color="#8d6a24"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="190" stroke="url(#g)" stroke-width=".8"/>
+    <circle cx="200" cy="200" r="150" stroke="url(#g)" stroke-width=".5" stroke-dasharray="2 6"/>
+    <path d="M200 40c40 60 40 260 0 320M200 40c-40 60-40 260 0 320M40 200c60-40 260-40 320 0M40 200c60 40 260 40 320 0" stroke="url(#g)" stroke-width=".6"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow enter">Waxing · Skin · Massage studio</div>
+      <h1 class="enter d2" style="margin-top:18px">Skin that <span class="gold-text">glows</span><br>all week.</h1>
+      <p class="sub enter d3">Brazilian waxing, vajacials, facials, massage, sauna and body scrubs, done gently in calm, candle-lit rooms in Kilimani and Westlands.</p>
+      <div class="ctas enter d4">
+        <a class="btn btn-gold wa-link" data-msg="Hi Myrrh House! I'd like to book an appointment." href="#">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Book on WhatsApp
+        </a>
+        <a class="btn btn-line" href="#finder">Find my treatment</a>
+      </div>
+      <div class="stats enter d4">
+        <div class="stat"><b>4.9</b><span><span class="stars">★★★★★</span> sample rating</span></div>
+        <div class="stat"><b>2</b><span>studios in Nairobi</span></div>
+        <div class="stat"><b>7</b><span>days a week</span></div>
+      </div>
+    </div>
+    <aside class="offer enter d3" aria-label="New this month">
+      <span class="tag">✦ Signature ritual</span>
+      <h3>The Glow Ritual</h3>
+      <p>A full body scrub, a warm oil massage and a calming facial mask, in one unhurried 2-hour visit.</p>
+      <div class="price">KSh 6,500<small>Sample price · 2 hours</small></div>
+      <a class="btn btn-gold wa-link" data-msg="Hi Myrrh House! I'd like to book the Glow Ritual." href="#">Claim my slot</a>
+    </aside>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<main>
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-top">
+      <div>
+        <div class="eyebrow">Treatments &amp; prices</div>
+        <h2 style="color:var(--forest);margin-top:14px">The Myrrh House <span class="gold-text">menu</span></h2>
+        <p class="lead">Clear prices, no surprises. Add treatments to your visit and we'll total it up. Every price here is a sample. Yours would show your real prices.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="menu-grid" id="grid" role="tabpanel"></div>
+    <p class="note"><span class="tbc" style="vertical-align:baseline">●</span> Price to be confirmed before launch. Prices may vary slightly by branch.</p>
+  </div>
+</section>
+
+<section class="dark grain" id="finder">
+  <div class="wrap finder">
+    <div>
+      <div class="eyebrow">Not sure where to start?</div>
+      <h2 style="margin-top:14px;color:#fff">Find your <span class="gold-text">treatment</span></h2>
+      <p class="lead">Tell us what you'd like to fix or feel, and we'll suggest the right treatments from our menu.</p>
+    </div>
+    <div>
+      <p class="q">What would you love today?</p>
+      <div class="choices" id="choices"></div>
+      <div class="result" id="result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section id="ritual">
+  <div class="wrap">
+    <div class="eyebrow">The Myrrh House way</div>
+    <h2 style="color:var(--forest);margin-top:14px">Care you can <span class="gold-text">relax</span> into</h2>
+    <div class="ritual-grid">
+      <div class="card"><div class="num gold-text">01</div><h3>Spotless rooms</h3><p>Fresh linen, clean tools and calm rooms, every single visit.</p></div>
+      <div class="card"><div class="num gold-text">02</div><h3>Gentle hands</h3><p>Therapists who talk you through every step, especially on your first wax.</p></div>
+      <div class="card"><div class="num gold-text">03</div><h3>Aftercare built in</h3><p>Vajacials and armcials soothe the skin after waxing and help keep ingrown hairs away.</p></div>
+      <div class="card"><div class="num gold-text">04</div><h3>Close to you</h3><p>Two studios, Kilimani and Westlands, with easy parking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark grain" id="reviews">
+  <div class="wrap rev-wrap">
+    <div>
+      <div class="eyebrow">What clients say</div>
+      <div class="big-score" style="margin-top:18px">4.9</div>
+      <div class="stars" style="font-size:20px;margin-top:10px">★★★★★</div>
+      <p style="color:var(--cream-muted);margin:8px 0 0">sample rating for this demo</p>
+      <div class="chips"><span>Serene place</span><span>Clean rooms</span><span>Gentle staff</span><span>Relaxing</span></div>
+    </div>
+    <div class="quotes">
+      <figure class="quote"><span class="stars">★★★★★</span><p>“So calm and so clean. My first Brazilian was nothing like I feared.”</p><small>Sample review</small></figure>
+      <figure class="quote"><span class="stars">★★★★★</span><p>“Booked on WhatsApp in a minute, and the massage was heaven.”</p><small>Sample review</small></figure>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap two">
+    <div class="panel" id="gift">
+      <div class="eyebrow">Gift vouchers</div>
+      <h3>Give the gift of <span class="gold-text">smooth</span></h3>
+      <p class="lead">Birthdays, bridal showers, Valentine's or a simple thank-you. Pick an amount and we'll prepare the voucher.</p>
+      <div class="voucher-card" aria-live="polite">
+        <div class="vt">Myrrh House gift voucher</div>
+        <div class="va" id="vAmt">KSh 3,500</div>
+        <div class="vn" id="vTo">For someone special</div>
+      </div>
+      <div class="amounts" id="amounts"></div>
+      <div class="row">
+        <label for="v-to">For<input id="v-to" placeholder="Their name"></label>
+        <label for="v-from">From<input id="v-from" placeholder="Your name" autocomplete="name"></label>
+      </div>
+      <button class="btn btn-dark" id="vSend" type="button">Request voucher on WhatsApp</button>
+    </div>
+
+    <form class="panel" id="bookform">
+      <div class="eyebrow">Book an appointment</div>
+      <h3>Your slot, in one <span class="gold-text">message</span></h3>
+      <p class="lead">WhatsApp opens with your booking request ready to send to your chosen branch. No app or account needed.</p>
+      <div class="row">
+        <label for="f-name">Your name<input id="f-name" required autocomplete="name" placeholder="e.g. Wanjiru"></label>
+        <label for="f-branch">Branch<select id="f-branch" required></select></label>
+      </div>
+      <label for="f-service">Treatment<select id="f-service" required></select></label>
+      <div class="row">
+        <label for="f-date">Preferred date<input id="f-date" type="date" required></label>
+        <label for="f-time">Preferred time<select id="f-time"><option>Morning</option><option>Midday</option><option>Afternoon</option><option>Evening</option></select></label>
+      </div>
+      <button class="btn btn-gold" type="submit">Send booking on WhatsApp</button>
+      <p class="form-note">The branch will confirm your exact time.</p>
+    </form>
+  </div>
+</section>
+
+<section id="branches" style="background:var(--blush)">
+  <div class="wrap">
+    <div class="eyebrow">Find us</div>
+    <h2 style="color:var(--forest);margin-top:14px">Two studios, <span class="gold-text">one standard</span></h2>
+    <div class="filters" id="filters"></div>
+    <div class="br-grid" id="branchgrid"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq-wrap">
+    <div>
+      <div class="eyebrow">Good to know</div>
+      <h2 style="color:var(--forest);margin-top:14px">Questions, <span class="gold-text">answered</span></h2>
+      <p class="lead">Anything else? Send us a message on WhatsApp. We reply quickly.</p>
+    </div>
+    <div>
+      <details><summary>It's my first Brazilian wax. Will it hurt?</summary><p>There's a quick sting, then it settles. Your therapist will talk you through it, work quickly and finish with calming aftercare. Each wax usually feels easier than the last.</p></details>
+      <details><summary>How long should my hair be?</summary><p>About a quarter of an inch (around 2–3 weeks of growth after shaving) so the wax can grip properly. If it's longer, we'll trim it first.</p></details>
+      <details><summary>What is a vajacial?</summary><p>A facial for the bikini area. It cleanses, gently exfoliates and soothes after waxing to help prevent ingrown hairs and dark spots. It's the perfect add-on to a Brazilian.</p></details>
+      <details><summary>Any aftercare tips?</summary><p>For 24 hours, skip hot baths, sauna, the gym and tight clothing. After 48 hours, exfoliate gently a few times a week to keep ingrown hairs away.</p></details>
+      <details><summary>Do you have gift vouchers?</summary><p>Yes. Use the voucher builder above or send us a WhatsApp message and we'll prepare one.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="dark grain insta">
+  <div class="wrap">
+    <div class="eyebrow">Stay in the glow</div>
+    <h2 style="margin-top:14px">Follow <span class="gold-text">our Instagram</span></h2>
+    <p class="lead" style="margin-inline:auto">Offers, new treatments and skin tips, every week.</p>
+    <a class="btn btn-line" href="#top">Your Instagram goes here</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>Myrrh House</h4><p>Waxing · Skin · Massage studio. A made-up spa for this demo.</p><p>Website design by Shaldan.</p></div>
+    <div><h4>Follow</h4><p>Instagram · Facebook · TikTok</p><p>(your links here)</p></div>
+    <div><h4>Studios</h4><p>Kilimani, Nairobi</p><p>Westlands, Nairobi</p></div>
+  </div>
+</footer>
+
+<a class="fab wa-link" data-msg="Hi Myrrh House! I'd like to book an appointment." href="#" aria-label="Chat on WhatsApp">
+  <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>WhatsApp
+</a>
+<nav class="actionbar" aria-label="Quick actions">
+  <a href="#" class="demo-call">Call</a>
+  <a class="wa-link" data-msg="Hi Myrrh House! I'd like to book an appointment." href="#">WhatsApp</a>
+  <a class="main" href="#book">Book now</a>
+</nav>
+
+<div class="tray" id="tray" role="region" aria-label="Your visit">
+  <div class="sum"><b id="trayTotal">KSh 0</b><small id="trayList"></small><button class="clear" id="trayClear" type="button">Clear</button></div>
+  <a class="btn btn-gold" id="traySend" href="#" target="_blank" rel="noopener">Book this visit</a>
+</div>
+
+<script>
+// ===================== EDIT EVERYTHING HERE =====================
+const MAIN_WHATSAPP = "254700000000"; // demo only: every WhatsApp link is intercepted below
+const BRANCHES = [
+  {name:"Kilimani", city:"Nairobi", addr:"Kilimani, Nairobi", tel:"07XX XXX XXX", flag:true},
+  {name:"Westlands", city:"Nairobi", addr:"Westlands, Nairobi", tel:"07XX XXX XXX"},
+];
+// price: number; tbc:true = still to confirm; price:null = "Ask us". tags drive the treatment finder.
+const MENU = {
+  "Waxing": [
+    {id:"brazilian", n:"Brazilian wax", d:"Full intimate wax, gentle and thorough.", price:2200, badge:"Most booked", tags:["smooth"]},
+    {id:"underarm", n:"Underarm wax", d:"Quick, clean and long-lasting.", price:600, tags:["smooth"]},
+    {id:"arm", n:"Full arm wax", d:"Silky-smooth arms from shoulder to wrist.", price:1200, tags:["smooth"]},
+    {id:"leg", n:"Full leg wax", d:"Smooth from hip to ankle.", price:2500, tags:["smooth"]},
+    {id:"face", n:"Brow & lip wax", d:"Clean, defined brows and a smooth upper lip.", price:800, tags:["smooth"]},
+  ],
+  "Skin": [
+    {id:"minivaj", n:"Mini vajacial", d:"Cleanse and soothe after your wax to prevent ingrown hairs.", price:1200, tags:["ingrown"]},
+    {id:"fullvaj", n:"Full vajacial", d:"Deep cleanse, gentle exfoliation, mask and brightening for the bikini area.", price:2400, badge:"Perfect after a Brazilian", tags:["ingrown","bright"]},
+    {id:"facial", n:"Signature facial", d:"Deep cleanse, steam, extraction and a mask matched to your skin.", price:3500, tags:["glow","bright"]},
+    {id:"armcial", n:"Armcial", d:"A facial for your underarms. Exfoliates, brightens and evens the tone.", price:1800, tags:["bright","ingrown"]},
+  ],
+  "Body": [
+    {id:"glow", n:"The Glow Ritual", d:"Full body scrub, warm oil massage and a calming facial mask. 2 hours.", price:6500, badge:"Signature", tags:["glow","relax"]},
+    {id:"scrub", n:"Full body scrub", d:"Removes dead skin build-up for soft, smooth, glowing skin.", price:3800, tags:["glow","bright"]},
+    {id:"steam", n:"Herbal steam", d:"A relaxing herbal steam for comfort and freshness.", price:1500, tags:["relax"]},
+  ],
+  "Massage": [
+    {id:"swedish", n:"Swedish massage", d:"Long, flowing strokes to melt tension and calm the mind. 60 min.", price:3500, tags:["relax"]},
+    {id:"deep", n:"Deep tissue massage", d:"Firm pressure that works into tight, tired muscles. 60 min.", price:4800, tags:["relax"]},
+    {id:"hotstone", n:"Hot stone massage", d:"Warm basalt stones to ease deep tension. 75 min.", price:5500, tags:["relax"]},
+  ],
+};
+const GOALS = [
+  {k:"smooth", t:"Hair-free & smooth", s:"Waxing that lasts for weeks"},
+  {k:"ingrown", t:"No more ingrowns", s:"Soothe and protect after waxing"},
+  {k:"bright", t:"Even, brighter skin", s:"Dark knees, thighs, underarms"},
+  {k:"relax", t:"Pure relaxation", s:"Massage, sauna and steam"},
+  {k:"glow", t:"An all-over glow", s:"Scrubs, baths and facials"},
+];
+const VOUCHERS = [2000, 3500, 5000, 10000];
+// ================================================================
+
+const $ = s => document.querySelector(s);
+const fmt = n => "KSh " + n.toLocaleString("en-KE");
+const wa = (msg, num=MAIN_WHATSAPP) => "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+const intl = t => "254" + t.replace(/\D/g,"").replace(/^0/,"");
+const ALL = Object.values(MENU).flat();
+const byId = Object.fromEntries(ALL.map(i => [i.id, i]));
+document.querySelectorAll(".wa-link").forEach(a => { a.href = wa(a.dataset.msg); a.target="_blank"; a.rel="noopener"; });
+
+// mobile drawer
+const drawer = $("#drawer"), burger = $("#burger");
+const setDrawer = open => { drawer.hidden = !open; burger.setAttribute("aria-expanded", open); document.body.style.overflow = open ? "hidden" : ""; };
+burger.onclick = () => setDrawer(true); $("#drawerClose").onclick = () => setDrawer(false);
+drawer.querySelectorAll("a").forEach(a => a.onclick = () => setDrawer(false));
+addEventListener("keydown", e => { if (e.key === "Escape") setDrawer(false); });
+
+// marquee
+const words = ["Brazilian wax","Vajacials","Brightening scrubs","Swedish massage","Moroccan bath","Sauna","Facials","Armcials","Deep tissue massage"];
+$("#marquee").innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join("");
+
+// visit tray (bundle builder)
+const picked = new Set();
+function renderTray(){
+  const items = [...picked].map(id => byId[id]);
+  const hasBraz = false; // demo has no bundled freebie
+  let total = 0, unknown = 0;
+  items.forEach(i => { if (i.id === "underarm" && hasBraz) return; if (i.price) total += i.price; else unknown++; });
+  const names = items.map(i => i.n + (i.id==="underarm" && hasBraz ? " (free)" : ""));
+  if (hasBraz && !picked.has("underarm")) names.push("Underarm wax (free)");
+  $("#trayTotal").textContent = fmt(total) + (unknown ? " +" : "");
+  $("#trayList").textContent = names.join(" · ") + (unknown ? " · some prices on request" : "");
+  $("#traySend").href = wa(`Hi Myrrh House! I'd like to book a visit for:\n${names.map(n => "• " + n).join("\n")}\nEstimated total: ${fmt(total)}${unknown ? " + items priced on request" : ""}`);
+  const show = picked.size > 0;
+  $("#tray").classList.toggle("show", show); document.body.classList.toggle("tray-open", show);
+  document.querySelectorAll(".add").forEach(b => { const on = picked.has(b.dataset.id); b.setAttribute("aria-pressed", on); b.textContent = on ? "✓ Added" : "+ Add to visit"; });
+}
+$("#trayClear").onclick = () => { picked.clear(); renderTray(); };
+
+// menu
+const cats = Object.keys(MENU); let cur = cats[0];
+function renderTabs(){
+  const t = $("#tabs"); t.innerHTML = "";
+  cats.forEach(c => { const b = document.createElement("button"); b.type="button"; b.setAttribute("role","tab"); b.textContent=c; b.setAttribute("aria-selected", c===cur);
+    b.onclick = () => { cur=c; renderTabs(); renderGrid(); }; t.append(b); });
+}
+function card(it){
+  const el = document.createElement("article"); el.className = "item";
+  el.innerHTML = `<h3></h3><div class="amt${it.price?"":" ask"}"></div><p></p>${it.badge?'<span class="badge"></span>':""}<div class="acts"><button type="button" class="add" data-id="${it.id}"></button><a class="quick" target="_blank" rel="noopener">Book just this →</a></div>`;
+  el.querySelector("h3").textContent = it.n; el.querySelector("p").textContent = it.d;
+  el.querySelector(".amt").innerHTML = it.price ? fmt(it.price) + (it.tbc ? ' <span class="tbc" title="To be confirmed">●</span>' : "") : "ASK US";
+  if (it.badge) el.querySelector(".badge").textContent = it.badge;
+  el.querySelector(".quick").href = wa(`Hi Myrrh House! I'd like to book: ${it.n}.`);
+  el.querySelector(".add").onclick = () => { picked.has(it.id) ? picked.delete(it.id) : picked.add(it.id); renderTray(); };
+  return el;
+}
+function renderGrid(){ const g = $("#grid"); g.innerHTML = ""; MENU[cur].forEach(it => g.append(card(it))); renderTray(); }
+renderTabs(); renderGrid();
+
+// treatment finder
+const ch = $("#choices"); let goal = null;
+GOALS.forEach(g => { const b = document.createElement("button"); b.type="button"; b.className="choice"; b.setAttribute("aria-pressed","false");
+  b.innerHTML = "<b></b><span></span>"; b.querySelector("b").textContent = g.t; b.querySelector("span").textContent = g.s;
+  b.onclick = () => { goal = g.k; ch.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", x===b)); showRecs(); }; ch.append(b); });
+function showRecs(){
+  const r = $("#result"); r.hidden = false; r.innerHTML = "";
+  const recs = ALL.filter(i => i.tags.includes(goal)).sort((a,b) => (b.price?1:0)-(a.price?1:0)).slice(0,3);
+  recs.forEach(i => { const d = document.createElement("div"); d.className = "rec";
+    d.innerHTML = `<div><b></b><small></small></div><span class="amt"></span>`;
+    d.querySelector("b").textContent = i.n; d.querySelector("small").textContent = i.d;
+    d.querySelector(".amt").textContent = i.price ? fmt(i.price) + (i.tbc ? " ●" : "") : "Ask us"; r.append(d); });
+  const a = document.createElement("a"); a.className = "btn btn-gold"; a.target="_blank"; a.rel="noopener";
+  a.href = wa(`Hi Myrrh House! I'm interested in: ${recs.map(i=>i.n).join(", ")}. Which would you recommend for me?`);
+  a.textContent = "Ask about these"; r.append(a);
+}
+
+// gift voucher
+let vAmt = 3500; const am = $("#amounts");
+VOUCHERS.forEach(v => { const b = document.createElement("button"); b.type="button"; b.textContent = fmt(v); b.setAttribute("aria-pressed", v===vAmt);
+  b.onclick = () => { vAmt = v; am.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)); $("#vAmt").textContent = fmt(v); }; am.append(b); });
+$("#v-to").addEventListener("input", e => { $("#vTo").textContent = e.target.value.trim() ? "For " + e.target.value.trim() : "For someone special"; });
+$("#vSend").onclick = () => { const to = $("#v-to").value.trim(), from = $("#v-from").value.trim();
+  open(wa(`Hi Myrrh House! I'd like to buy a gift voucher.\n• Amount: ${fmt(vAmt)}\n• For: ${to || "(name)"}\n• From: ${from || "(name)"}`), "_blank", "noopener"); };
+
+// branches
+let city = "All"; const fl = $("#filters");
+["All", ...new Set(BRANCHES.map(b => b.city))].forEach(c => { const b = document.createElement("button"); b.type="button"; b.textContent = c; b.setAttribute("aria-pressed", c===city);
+  b.onclick = () => { city = c; fl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)); renderBranches(); }; fl.append(b); });
+function renderBranches(){
+  const bg = $("#branchgrid"); bg.innerHTML = "";
+  BRANCHES.filter(b => city==="All" || b.city===city).forEach(b => {
+    const el = document.createElement("div"); el.className = "br" + (b.flag ? " flag" : "");
+    el.innerHTML = `<span class="city"></span><h3></h3><p class="addr"></p><span class="tel"></span><div class="links"><a target="_blank" rel="noopener">WhatsApp</a><a target="_blank" rel="noopener">Directions</a></div>`;
+    el.querySelector(".city").textContent = b.flag ? b.city + " · Flagship" : b.city;
+    el.querySelector("h3").textContent = b.name; el.querySelector(".addr").textContent = b.addr; el.querySelector(".tel").textContent = b.tel;
+    const [w, d] = el.querySelectorAll(".links a");
+    w.href = wa(`Hi Myrrh House ${b.name}! I'd like to book an appointment.`, intl(b.tel));
+    d.href = "https://www.google.com/maps/search/" + encodeURIComponent(b.addr);
+    bg.append(el);
+  });
+}
+renderBranches();
+
+// booking form
+const fb = $("#f-branch"), fs = $("#f-service"), fd = $("#f-date");
+BRANCHES.forEach(b => fb.add(new Option(b.name + " (" + b.city + ")", b.tel)));
+cats.forEach(c => { const og = document.createElement("optgroup"); og.label = c; MENU[c].forEach(it => og.append(new Option(it.n, it.n))); fs.append(og); });
+fd.min = new Date().toISOString().slice(0,10);
+$("#bookform").addEventListener("submit", e => { e.preventDefault();
+  const branch = fb.options[fb.selectedIndex].text;
+  open(wa(`Hi Myrrh House ${branch}! I'd like to book:\n• Treatment: ${fs.value}\n• Date: ${fd.value}\n• Time: ${$("#f-time").value}\n• Name: ${$("#f-name").value}`, intl(fb.value)), "_blank", "noopener"); });
+
+
+// ===== Demo mode: show what the customer would send instead of opening WhatsApp =====
+const dm = document.createElement("div");
+dm.innerHTML = `<div id="demoModal" hidden style="position:fixed;inset:0;z-index:80;background:rgba(6,13,11,.7);display:grid;place-items:center;padding:20px">
+  <div role="dialog" aria-modal="true" aria-labelledby="dmT" style="max-width:440px;width:100%;background:var(--pearl);border-radius:24px;padding:26px;box-shadow:0 40px 80px -30px #000">
+    <div class="eyebrow">Demo</div>
+    <h3 id="dmT" style="color:var(--forest);margin:10px 0 8px">On your real site, this opens WhatsApp</h3>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:15px">Your customer's booking would arrive on your phone, already written like this:</p>
+    <pre id="dmMsg" style="white-space:pre-wrap;font:500 14.5px var(--body);background:#dcf8c6;color:#111;border-radius:14px;padding:14px;margin:0 0 18px"></pre>
+    <button type="button" class="btn btn-dark" id="dmClose" style="width:100%">Got it</button>
+  </div></div>`;
+document.body.append(dm.firstElementChild);
+const modal = $("#demoModal");
+function showDemo(url){ let t = ""; try { t = decodeURIComponent(new URL(url).searchParams.get("text") || ""); } catch(e) {}
+  $("#dmMsg").textContent = t || "A call or chat straight to your business number."; modal.hidden = false; $("#dmClose").focus(); }
+$("#dmClose").onclick = () => modal.hidden = true;
+modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
+addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; });
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="https://wa.me"], a.demo-call'); if (!a) return; e.preventDefault(); showDemo(a.href); }, true);
+window.open = u => { if (String(u).startsWith("https://wa.me")) showDemo(u); return null; };
+</script>
+</body>
+</html>
