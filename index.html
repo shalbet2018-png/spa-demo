@@ -625,7 +625,7 @@ $("#bookform").addEventListener("submit", e => { e.preventDefault();
 
 // ===== Demo mode: show what the customer would send instead of opening WhatsApp =====
 const dm = document.createElement("div");
-dm.innerHTML = `<div id="demoModal" hidden style="position:fixed;inset:0;z-index:80;background:rgba(6,13,11,.7);display:grid;place-items:center;padding:20px">
+dm.innerHTML = `<div id="demoModal" style="position:fixed;inset:0;z-index:80;background:rgba(6,13,11,.7);display:none;place-items:center;padding:20px">
   <div role="dialog" aria-modal="true" aria-labelledby="dmT" style="max-width:440px;width:100%;background:var(--pearl);border-radius:24px;padding:26px;box-shadow:0 40px 80px -30px #000">
     <div class="eyebrow">Demo</div>
     <h3 id="dmT" style="color:var(--forest);margin:10px 0 8px">On your real site, this opens WhatsApp</h3>
@@ -636,10 +636,11 @@ dm.innerHTML = `<div id="demoModal" hidden style="position:fixed;inset:0;z-index
 document.body.append(dm.firstElementChild);
 const modal = $("#demoModal");
 function showDemo(url){ let t = ""; try { t = decodeURIComponent(new URL(url).searchParams.get("text") || ""); } catch(e) {}
-  $("#dmMsg").textContent = t || "A call or chat straight to your business number."; modal.hidden = false; $("#dmClose").focus(); }
-$("#dmClose").onclick = () => modal.hidden = true;
-modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
-addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; });
+  $("#dmMsg").textContent = t || "A call or chat straight to your business number."; modal.style.display = "grid"; $("#dmClose").focus(); }
+const closeDemo = () => { modal.style.display = "none"; };
+$("#dmClose").onclick = closeDemo;
+modal.addEventListener("click", e => { if (e.target === modal) closeDemo(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeDemo(); });
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="https://wa.me"], a.demo-call'); if (!a) return; e.preventDefault(); showDemo(a.href); }, true);
 window.open = u => { if (String(u).startsWith("https://wa.me")) showDemo(u); return null; };
 </script>
