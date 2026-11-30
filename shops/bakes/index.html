@@ -277,6 +277,12 @@ const ICONS = {
   pants:'<path d="M18 8h28l2 48h-10l-6-30-6 30H16z"/><path d="M18 14h28"/>',
   shorts:'<path d="M14 14h36l4 26H38l-6-12-6 12H10z"/><path d="M14 20h36"/>',
   dress:'<path d="M26 6v10l-6 6 4 6-12 30h40L40 28l4-6-6-6V6"/>',
+  bag:'<path d="M12 22h40l-4 34H16z"/><path d="M22 22v-4a10 10 0 0 1 20 0v4"/>',
+  boot:'<path d="M20 6h16v26l18 10v10H10V40l10-6z"/><path d="M10 46h44"/>',
+  suitcase:'<rect x="12" y="18" width="40" height="36" rx="5"/><path d="M24 18v-6h16v6M24 18v36M40 18v36M20 58v2M44 58v2"/>',
+  shades:'<circle cx="18" cy="34" r="10"/><circle cx="46" cy="34" r="10"/><path d="M28 32c2-3 6-3 8 0M8 30l-4-8M56 30l4-8"/>',
+  watch:'<circle cx="32" cy="32" r="14"/><path d="M24 20l2-12h12l2 12M24 44l2 12h12l2-12M32 24v8l5 3"/>',
+  ticket:'<path d="M8 18h48v10a4 4 0 0 0 0 8v10H8V36a4 4 0 0 0 0-8z"/><path d="M38 18v28" stroke-dasharray="3 3"/>',
   gift:'<rect x="10" y="26" width="44" height="30" rx="3"/><path d="M8 18h48v8H8zM32 18v38M32 18c-6-10-16-8-14-2s14 2 14 2c6-10 16-8 14-2s-14 2-14 2"/>',
 };
 const icon = k => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.jar}</svg>`;
@@ -302,7 +308,7 @@ $("#reviews").innerHTML = C.reviews.length ? C.reviews.map(r => `<div class="rv"
   : `<div class="rv" style="border-style:dashed"><p style="margin:0">${C.reviewsNote || "Your customer reviews go here."}</p></div>`;
 if (C.footer) document.querySelector("footer .wrap > div:last-child").innerHTML = C.footer;
 const zfmt = v => v == null ? "Quoted" : v ? fmt(v) : "Free";
-const pfmt = p => p.price == null ? "Ask for quote" : (p.from ? "From " : "") + fmt(p.price);
+const pfmt = p => p.price == null ? (C.askLabel || "Ask for quote") : (p.from ? "From " : "") + fmt(p.price);
 $("#zones").innerHTML = C.zones.map(z => `<tr><td>${z[0]}</td><td>${zfmt(z[1])}</td></tr>`).join("");
 $("#pay").innerHTML = C.pay.map(p => `<li>${p}</li>`).join("");
 $("#policy").innerHTML = C.policy.map(p => `<li>${p}</li>`).join("");
@@ -341,7 +347,8 @@ function renderBag(){
     d.innerHTML = `<div class="sw" style="background:${tileBg(i)}">${icon(p.icon)}</div><div><b></b><small>${pfmt(p)}</small></div><button type="button">Remove</button>`;
     d.querySelector("b").textContent = p.name; d.querySelector("button").onclick = () => { bag.delete(i); renderBag(); renderGrid(); }; it.append(d); });
   const t = totals(); $("#sub").textContent = fmt(t.sub) + (t.quote ? "+" : ""); $("#del").textContent = bag.size ? (t.zq ? "Quoted" : t.d ? fmt(t.d) : "Free") : fmt(0);
-  $("#tot").textContent = t.quote ? "From " + fmt(t.tot) : fmt(t.tot);
+  $("#tot").textContent = t.quote ? (t.tot ? "From " + fmt(t.tot) : "To be quoted") : fmt(t.tot);
+  if (t.quote && !t.sub) $("#sub").textContent = "To be quoted";
   $("#count").textContent = bag.size; $("#mCount").textContent = bag.size;
 }
 $("#zone").addEventListener("change", renderBag);
@@ -352,7 +359,7 @@ $("#checkout").onclick = () => {
   if (!bag.size) { $("#items").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:250}); return; }
   const t = totals(), z = C.zones[+$("#zone").value][0];
   const lines = [...bag.keys()].map(i => `• ${C.products[i].name} (${pfmt(C.products[i])})`).join("\n");
-  showDemo(`Hi ${C.name}! I'd like to order:\n${lines}\nDelivery: ${z}\n${t.quote ? "Estimate: from " + fmt(t.tot) + " (please confirm)" : "Total: " + fmt(t.tot)}\nName: ${$("#cname").value || "(name)"}`);
+  showDemo(`Hi ${C.name}! I'd like to order:\n${lines}\nDelivery: ${z}\n${t.quote ? (t.tot ? "Estimate: from " + fmt(t.tot) + " (please confirm)" : "Please send me the price") : "Total: " + fmt(t.tot)}\nName: ${$("#cname").value || "(name)"}`);
 };
 
 // demo modal: never contacts anyone
