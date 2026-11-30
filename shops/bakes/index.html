@@ -272,6 +272,12 @@ const ICONS = {
   cookie:'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="26" r="2"/><circle cx="38" cy="24" r="2"/><circle cx="30" cy="38" r="2"/><circle cx="42" cy="36" r="2"/>',
   bread:'<path d="M10 30c0-10 10-16 22-16s22 6 22 16v24H10z"/><path d="M22 22l-4 8M32 20l-2 10M42 22l-2 8"/>',
   pie:'<path d="M8 36h48l-6 16H14z"/><path d="M10 36c4-10 12-16 22-16s18 6 22 16M20 30l6 6M32 26v10M44 30l-6 6"/>',
+  top:'<path d="M22 8l-12 8 5 10 5-3v31h24V23l5 3 5-10-12-8c-2 4-6 6-10 6s-8-2-10-6z"/>',
+  cami:'<path d="M22 8v12l-4 6v30h28V26l-4-6V8M22 20h20"/>',
+  pants:'<path d="M18 8h28l2 48h-10l-6-30-6 30H16z"/><path d="M18 14h28"/>',
+  shorts:'<path d="M14 14h36l4 26H38l-6-12-6 12H10z"/><path d="M14 20h36"/>',
+  dress:'<path d="M26 6v10l-6 6 4 6-12 30h40L40 28l4-6-6-6V6"/>',
+  gift:'<rect x="10" y="26" width="44" height="30" rx="3"/><path d="M8 18h48v8H8zM32 18v38M32 18c-6-10-16-8-14-2s14 2 14 2c6-10 16-8 14-2s-14 2-14 2"/>',
 };
 const icon = k => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.jar}</svg>`;
 const tileBg = i => C.tiles[i % C.tiles.length];
@@ -282,6 +288,8 @@ const wa = t => "https://wa.me/254700000000?text=" + encodeURIComponent(t);
 // fill copy
 document.title = C.name + " | " + C.tagline + " (Demo)";
 $("#shopName").textContent = C.name;
+if (C.ribbon) document.querySelector(".preview").innerHTML = C.ribbon;
+if (C.modalNote) document.querySelector("#demoModal .box p").textContent = C.modalNote;
 $("#logo").innerHTML = C.logo; $("#flogo").innerHTML = C.logo; $("#ftag").textContent = C.tagline;
 $("#dropText").textContent = C.drop;
 $("#heroTitle").innerHTML = C.heroTitle; $("#heroSub").textContent = C.heroSub; $("#heroCta").textContent = C.heroCta;
@@ -290,12 +298,16 @@ $("#heroArt").innerHTML = C.heroArt.map((h,i) => `<div class="tile" style="backg
 $("#strip").innerHTML = C.strip.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
 $("#shopEyebrow").textContent = C.shopEyebrow; $("#shopTitle").innerHTML = C.shopTitle; $("#shopLead").textContent = C.shopLead;
 $("#storyQuote").textContent = C.storyQuote; $("#storyText").textContent = C.storyText;
-$("#reviews").innerHTML = C.reviews.map(r => `<div class="rv"><span class="stars">★★★★★</span><p>“${r}”</p><small>Sample review</small></div>`).join("");
-$("#zones").innerHTML = C.zones.map(z => `<tr><td>${z[0]}</td><td>${z[1] ? fmt(z[1]) : "Free"}</td></tr>`).join("");
+$("#reviews").innerHTML = C.reviews.length ? C.reviews.map(r => `<div class="rv"><span class="stars">★★★★★</span><p>“${r}”</p><small>Sample review</small></div>`).join("")
+  : `<div class="rv" style="border-style:dashed"><p style="margin:0">${C.reviewsNote || "Your customer reviews go here."}</p></div>`;
+if (C.footer) document.querySelector("footer .wrap > div:last-child").innerHTML = C.footer;
+const zfmt = v => v == null ? "Quoted" : v ? fmt(v) : "Free";
+const pfmt = p => p.price == null ? "Ask for quote" : (p.from ? "From " : "") + fmt(p.price);
+$("#zones").innerHTML = C.zones.map(z => `<tr><td>${z[0]}</td><td>${zfmt(z[1])}</td></tr>`).join("");
 $("#pay").innerHTML = C.pay.map(p => `<li>${p}</li>`).join("");
 $("#policy").innerHTML = C.policy.map(p => `<li>${p}</li>`).join("");
 $("#faqList").innerHTML = C.faq.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
-C.zones.forEach((z,i) => $("#zone").add(new Option(z[0] + (z[1] ? " (" + fmt(z[1]) + ")" : " (free)"), i)));
+C.zones.forEach((z,i) => $("#zone").add(new Option(z[0] + " (" + zfmt(z[1]).toLowerCase().replace("ksh","KSh") + ")", i)));
 
 // catalogue
 let cat = "All";
@@ -310,7 +322,7 @@ function renderGrid(){
     const i = C.products.indexOf(p), inBag = bag.has(i);
     const st = p.status==="sold" ? '<span class="st sold">Sold</span>' : p.status==="reserved" ? '<span class="st res">Reserved</span>' : p.tag ? `<span class="st">${p.tag}</span>` : "";
     const el = document.createElement("article"); el.className = "prod" + (p.status==="sold" ? " is-sold" : "");
-    el.innerHTML = `<div class="art" style="background:${tileBg(i)}">${icon(p.icon)}${st}</div><div class="body"><h3></h3><div class="meta"></div><div class="row"><span class="price">${fmt(p.price)}</span><button class="add" type="button" aria-pressed="${inBag}" ${p.status!=="available"?"disabled":""}>${p.status==="available" ? (inBag ? "✓ In bag" : "+ Add") : "—"}</button></div></div>`;
+    el.innerHTML = `<div class="art" style="background:${tileBg(i)}">${icon(p.icon)}${st}</div><div class="body"><h3></h3><div class="meta"></div><div class="row"><span class="price">${pfmt(p)}</span><button class="add" type="button" aria-pressed="${inBag}" ${p.status!=="available"?"disabled":""}>${p.status==="available" ? (inBag ? "✓ In bag" : "+ Add") : "—"}</button></div></div>`;
     el.querySelector("h3").textContent = p.name; el.querySelector(".meta").textContent = p.meta;
     el.querySelector(".add").onclick = () => { inBag ? bag.delete(i) : bag.set(i, 1); renderGrid(); renderBag(); if (!inBag) bump(); };
     g.append(el);
@@ -320,13 +332,16 @@ function bump(){ const c = $("#count"); c.animate([{transform:"scale(1.5)"},{tra
 $("#q").addEventListener("input", renderGrid); $("#availOnly").addEventListener("change", renderGrid);
 
 // bag
-function totals(){ const sub = [...bag.keys()].reduce((s,i) => s + C.products[i].price, 0); const d = bag.size ? C.zones[+$("#zone").value][1] : 0; return {sub, d, tot: sub + d}; }
+function totals(){ const sub = [...bag.keys()].reduce((s,i) => s + (C.products[i].price || 0), 0); const z = C.zones[+$("#zone").value][1];
+  const quote = [...bag.keys()].some(i => C.products[i].price == null || C.products[i].from) || z == null;
+  const d = bag.size ? (z || 0) : 0; return {sub, d, tot: sub + d, quote, zq: z == null}; }
 function renderBag(){
   const it = $("#items"); it.innerHTML = bag.size ? "" : `<p style="color:var(--muted)">Your bag is empty. Tap “+ Add” on anything you love.</p>`;
   bag.forEach((q,i) => { const p = C.products[i]; const d = document.createElement("div"); d.className = "bi";
-    d.innerHTML = `<div class="sw" style="background:${tileBg(i)}">${icon(p.icon)}</div><div><b></b><small>${fmt(p.price)}</small></div><button type="button">Remove</button>`;
+    d.innerHTML = `<div class="sw" style="background:${tileBg(i)}">${icon(p.icon)}</div><div><b></b><small>${pfmt(p)}</small></div><button type="button">Remove</button>`;
     d.querySelector("b").textContent = p.name; d.querySelector("button").onclick = () => { bag.delete(i); renderBag(); renderGrid(); }; it.append(d); });
-  const t = totals(); $("#sub").textContent = fmt(t.sub); $("#del").textContent = bag.size ? (t.d ? fmt(t.d) : "Free") : fmt(0); $("#tot").textContent = fmt(t.tot);
+  const t = totals(); $("#sub").textContent = fmt(t.sub) + (t.quote ? "+" : ""); $("#del").textContent = bag.size ? (t.zq ? "Quoted" : t.d ? fmt(t.d) : "Free") : fmt(0);
+  $("#tot").textContent = t.quote ? "From " + fmt(t.tot) : fmt(t.tot);
   $("#count").textContent = bag.size; $("#mCount").textContent = bag.size;
 }
 $("#zone").addEventListener("change", renderBag);
@@ -336,8 +351,8 @@ $("#bagClose").onclick = () => openBag(false); $("#scrim").onclick = () => openB
 $("#checkout").onclick = () => {
   if (!bag.size) { $("#items").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:250}); return; }
   const t = totals(), z = C.zones[+$("#zone").value][0];
-  const lines = [...bag.keys()].map(i => `• ${C.products[i].name} (${fmt(C.products[i].price)})`).join("\n");
-  showDemo(`Hi ${C.name}! I'd like to order:\n${lines}\nDelivery: ${z}\nTotal: ${fmt(t.tot)}\nName: ${$("#cname").value || "(name)"}`);
+  const lines = [...bag.keys()].map(i => `• ${C.products[i].name} (${pfmt(C.products[i])})`).join("\n");
+  showDemo(`Hi ${C.name}! I'd like to order:\n${lines}\nDelivery: ${z}\n${t.quote ? "Estimate: from " + fmt(t.tot) + " (please confirm)" : "Total: " + fmt(t.tot)}\nName: ${$("#cname").value || "(name)"}`);
 };
 
 // demo modal: never contacts anyone
