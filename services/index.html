@@ -40,7 +40,9 @@ nav.links a:hover{color:var(--ink)}
 .btn-ghost:hover{border-color:var(--ink)}
 .btn-wa{background:#1fa855;color:#fff}
 header .btn{padding:10px 16px;font-size:14px}
+.btn{white-space:nowrap}
 @media (max-width:860px){nav.links{display:none} header .btn{margin-left:auto}}
+@media (max-width:480px){.logo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw} .logo{min-width:0} .bar .btn{padding:12px 6px}}
 
 .hero{position:relative;overflow:hidden;padding:64px 0 72px}
 .hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
@@ -281,7 +283,13 @@ const ICON = {
   pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
   card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
   cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
-  drop:'<path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"/>'
+  drop:'<path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"/>',
+  lotus:'<path d="M12 20c-4 0-8-2.5-9-6 3 0 6 1 9 4 3-3 6-4 9-4-1 3.5-5 6-9 6z"/><path d="M12 18c-2.2-2-3-4.5-3-7 0-2.5 1.2-5 3-7 1.8 2 3 4.5 3 7 0 2.5-.8 5-3 7z"/>',
+  bath:'<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/><circle cx="14" cy="8" r="1"/><circle cx="17" cy="6" r="1.4"/>',
+  foot:'<path d="M8 21c-2.5 0-3.5-2-3-4.5L6.5 9C7 6.5 8.5 5 10.5 5S14 7 13.5 10l-1 5c-.5 3.5-2 6-4.5 6z"/><circle cx="15.5" cy="4" r="1.2"/><circle cx="18" cy="6" r="1"/><circle cx="19.5" cy="8.7" r=".9"/>',
+  hands:'<path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 9.5V4a1.5 1.5 0 0 1 3 0v6M13 9.5V5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M16 11.5V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 15a1.6 1.6 0 0 1 2.6-1.9L7 14"/>',
+  leaf:'<path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16z"/><path d="M4 20 13 11"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'
 };
 const svg = (k, sw=1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||ICON.check}</svg>`;
 
@@ -335,7 +343,8 @@ $("#form").addEventListener("submit", e => {
   if (!name || !phone) { (name ? $("#fPhone") : $("#fName")).focus(); (name ? $("#fPhone") : $("#fName")).style.borderColor = "#d9534f"; return; }
   const v = estimate();
   const lines = [C.msgHello, "", `${C.msgSvc}: ${$("#fSvc").value}`];
-  if (opt) lines.push(`${C.option.label}: ${opt.name}`);
+  const sv = C.services.find(x => x.name === $("#fSvc").value);
+  if (opt && sv && sv.scales) lines.push(`${C.option.label}: ${opt.name}`);
   lines.push(`Date: ${fmtDate(dIn.value)}, ${$("#fTime").value}`);
   if (v != null) lines.push(`${C.estLine}: ${kes(v)}`);
   if ($("#fNote").value.trim()) lines.push(`Note: ${$("#fNote").value.trim()}`);
