@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;margin:0}
-.wrap{max-width:920px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent)}
 header{background:var(--brand);color:var(--on);padding:56px 0 64px;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#e9c98f33,transparent 65%)}
@@ -45,12 +45,20 @@ ul.ticks b{display:block}
 ul.ticks span{color:var(--muted);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;align-items:stretch}
+.plan .who{margin:0;color:var(--muted);font-size:14.5px}
+.plan.maint{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:6px 28px;background:var(--soft)}
+.plan.maint h3{flex-basis:100%}
+.plan.maint .who{flex:1 1 240px}
+.plan.maint ul{flex:1 1 260px}
+.seo{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:22px}
+.seo h3{font-size:30px;margin-top:8px}
+@media (max-width:760px){.seo{grid-template-columns:1fr}}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
 .plan.rec{border:2px solid var(--brand);box-shadow:0 26px 54px -34px #3c2f1a73;position:relative}
 .plan.rec .tag{position:absolute;top:-13px;left:22px;background:var(--brand);color:var(--on);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
 .plan h3{font-size:28px}
-.price{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:600;line-height:1;color:var(--brand)}
+.price{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;line-height:1;color:var(--brand);white-space:nowrap}
 .price small{font:500 14px Jost,sans-serif;color:var(--muted);margin-left:4px}
 .plan ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:15px;display:grid;gap:6px}
 .note{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;margin-top:18px}
@@ -108,58 +116,109 @@ footer{padding:0 0 50px;color:var(--muted);font-size:14px}
 
 <section id="packages"><div class="wrap">
   <div class="eyebrow">Packages</div>
-  <h2>One clear price. Live within a week.</h2>
-  <p class="lead">Everything in your preview is included. You only pay the balance once you're happy and the site is live.</p>
+  <h2>Pick the website that fits where Zen is going.</h2>
+  <p class="lead">Every package includes the design in your preview, WhatsApp bookings and <b>free SEO</b>, so clients searching "massage in Westlands" find you. You pay the balance only once you're happy and the site is live.</p>
   <div class="plans">
     <div class="plan">
-      <h3>Essential</h3>
-      <div class="price">KSh 20,000<small>one-off</small></div>
+      <h3>Starter</h3>
+      <div class="price">KSh 18,000<small>one-off</small></div>
+      <p class="who">A beautiful one-page site to get you online fast.</p>
       <ul>
-        <li>Your preview finished with your real menu, prices and photos</li>
+        <li>One-page site: massage menu with prices, reviews, therapists, directions and hours</li>
         <li>WhatsApp booking form with session lengths</li>
-        <li>Directions, hours, reviews and therapists</li>
         <li>Works beautifully on phones</li>
         <li>Linked from your Google listing and Instagram bio</li>
-        <li>One round of changes</li>
+        <li>Free hosting</li>
+        <li><b>Free SEO</b> (see below)</li>
+        <li>1 round of changes · live in 5 days</li>
       </ul>
     </div>
     <div class="plan rec">
-      <span class="tag">Recommended</span>
-      <h3>Complete</h3>
-      <div class="price">KSh 28,000<small>one-off</small></div>
+      <span class="tag">Most popular</span>
+      <h3>Business</h3>
+      <div class="price">KSh 30,000<small>one-off</small></div>
+      <p class="who">Your own brand online, built to bring in new clients.</p>
       <ul>
-        <li>Everything in Essential</li>
-        <li>Your own web address, e.g. zenbymoh.co.ke (first year included, if available)</li>
-        <li>Gift voucher section, great for birthdays and corporate gifts</li>
+        <li><b>Everything in Starter</b></li>
+        <li>Up to 5 pages: a page for each massage type, home visits and offers</li>
+        <li>Your own web address, e.g. zenbymoh.co.ke (first year included)</li>
+        <li>Gift vouchers for birthdays and corporate gifts</li>
         <li>Monthly wellness plan page to grow regular clients</li>
-        <li>Offers banner you can change any time</li>
-        <li>Google listing tidy-up: website link, services, hours, photos</li>
-        <li>Two rounds of changes</li>
+        <li>Offers banner (intro price, Black November…)</li>
+        <li>Google listing tidy-up: website, services, hours, photos</li>
+        <li>2 rounds of changes · live in 7 days</li>
       </ul>
     </div>
     <div class="plan">
-      <h3>Care plan</h3>
-      <div class="price">KSh 1,500<small>/ month, optional</small></div>
+      <h3>Premium</h3>
+      <div class="price">KSh 45,000<small>one-off</small></div>
+      <p class="who">For growing faster on Google and looking established.</p>
       <ul>
-        <li>Hosting and keeping the site running</li>
-        <li>Price, offer and photo updates within 24 hours: just WhatsApp me</li>
-        <li>A monthly check of your Google listing</li>
-        <li>Cancel any time</li>
+        <li><b>Everything in Business</b></li>
+        <li>Up to 10 pages, plus a photo and video gallery</li>
+        <li>3 helpful articles written for you (e.g. "Deep tissue vs Swedish massage") to rank on Google</li>
+        <li>Professional email, e.g. bookings@zenbymoh.co.ke</li>
+        <li>M-PESA deposit step in bookings to cut no-shows</li>
+        <li>Visitor statistics with a monthly report for 3 months</li>
+        <li>3 rounds of changes · live in 10 days</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <h3>Signature</h3>
+      <div class="price">KSh 60,000<small>one-off</small></div>
+      <p class="who">A fully bespoke brand experience, done for you.</p>
+      <ul>
+        <li><b>Everything in Premium</b></li>
+        <li>Custom design with a logo refresh and brand colours</li>
+        <li>Professional copywriting for every page</li>
+        <li>6 Google-ranking articles instead of 3</li>
+        <li>English and Swahili versions of the site</li>
+        <li>Branded gift voucher and price list designs you can print or share</li>
+        <li><b>3 months of maintenance included</b> and priority support</li>
+        <li>Unlimited changes before launch · live in 14 days</li>
       </ul>
     </div>
   </div>
-  <div class="note"><b>Payment:</b> 50% to start, 50% when the site is live. M-PESA is fine.</div>
+
+  <div class="seo">
+    <div>
+      <div class="eyebrow">Free SEO in every package</div>
+      <h3>So Google sends you clients, not just your followers.</h3>
+    </div>
+    <ul class="ticks">
+      <li><div><b>Local keywords on every page</b><span>Titles and descriptions written for searches like "massage in Westlands" and "deep tissue massage Nairobi".</span></div></li>
+      <li><div><b>Listed with Google</b><span>Your site submitted to Google Search Console with a sitemap, so it's found quickly.</span></div></li>
+      <li><div><b>Rich results</b><span>Business details marked up so Google can show your hours, location and rating.</span></div></li>
+      <li><div><b>Fast and mobile-friendly</b><span>Speed and phone-friendliness are ranking factors. Your site is built light.</span></div></li>
+      <li><div><b>Connected to your Google listing</b><span>Your 5.0 Maps profile links to your site, and your site links back.</span></div></li>
+    </ul>
+  </div>
+
+  <div class="plans" style="margin-top:16px">
+    <div class="plan maint">
+      <h3>Maintenance, only when you need it</h3>
+      <div class="price">KSh 5,000<small>per update</small></div>
+      <p class="who">No monthly fees. When you want something changed, WhatsApp me and it's done within 48 hours.</p>
+      <ul>
+        <li>New prices, offers or seasonal promotions</li>
+        <li>New photos, therapists or treatments</li>
+        <li>A new section or page tweak</li>
+        <li>Fixes and a quick SEO check while I'm in there</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Payment:</b> 50% to start, 50% when the site is live. M-PESA is fine. <b>Hosting is free</b>; your web address renews at about KSh 1,500 a year from year two.</div>
 </div></section>
 
 <section><div class="wrap two">
   <div>
     <div class="eyebrow">Timeline</div>
-    <h2>Five days to launch.</h2>
+    <h2>Live in 5 to 14 days.</h2>
     <ol class="time">
       <li><b>Day 0</b><span>You send your price list and photos, plus the deposit.</span></li>
-      <li><b>Day 2</b><span>Your finished site, ready for you to review on your phone.</span></li>
-      <li><b>Day 3–4</b><span>Your changes made.</span></li>
-      <li><b>Day 5</b><span>Live, and linked from Google, Instagram and WhatsApp.</span></li>
+      <li><b>Day 2</b><span>Your first version, ready to review on your phone (Starter; bigger packages take a little longer).</span></li>
+      <li><b>Next</b><span>Your changes made, articles and extra pages added.</span></li>
+      <li><b>Launch</b><span>Live, submitted to Google, and linked from your Google listing, Instagram and WhatsApp.</span></li>
     </ol>
   </div>
   <div>
@@ -169,7 +228,7 @@ footer{padding:0 0 50px;color:var(--muted);font-size:14px}
       <li><div><b>Your price list</b><span>All massages and lengths, plus home visit prices and areas.</span></div></li>
       <li><div><b>6–10 photos</b><span>Your suite, treatment room and details, or permission to use your Instagram photos.</span></div></li>
       <li><div><b>Your team</b><span>Which therapists to show, and photos if you'd like them included.</span></div></li>
-      <li><div><b>Your web address</b><span>For the Complete package, the name you'd like (e.g. zenbymoh.co.ke).</span></div></li>
+      <li><div><b>Your web address</b><span>From the Business package up, the name you'd like (e.g. zenbymoh.co.ke).</span></div></li>
     </ul>
   </div>
 </div></section>
@@ -178,7 +237,7 @@ footer{padding:0 0 50px;color:var(--muted);font-size:14px}
   <div class="final">
     <div class="eyebrow" style="color:var(--gold)">Next step</div>
     <h2>Ready when you are.</h2>
-    <p>Reply on WhatsApp with <b>"Essential"</b> or <b>"Complete"</b> and I'll send the M-PESA details and a short checklist. Have a question first? Just ask. Happy to adjust anything in the preview.</p>
+    <p>Reply on WhatsApp with <b>"Starter"</b>, <b>"Business"</b>, <b>"Premium"</b> or <b>"Signature"</b> and I'll send the M-PESA details and a short checklist. Have a question first? Just ask. Happy to adjust anything in the preview.</p>
     <div class="cta" style="margin:0"><a class="btn btn-gold" href="../">Open your preview again</a></div>
   </div>
 </div>
