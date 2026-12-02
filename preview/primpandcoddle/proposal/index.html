@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website proposal for Primp &amp; Coddle</title>
+<meta name="description" content="Website proposal for Primp &amp; Coddle Aesthetics Spa, Westlands, prepared by Shaldan.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Website proposal for Primp &amp; Coddle">
+<meta property="og:description" content="What your website will do, packages and prices, and the next step.">
+<meta name="theme-color" content="#1d1513">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5f1;--card:#fffaf7;--soft:#f5e1da;--ink:#1d1513;--muted:#7b6a64;--line:#ead8d0;--brand:#1d1513;--on:#fbf5f1;--accent:#c46f73;--gold:#d6b382}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1.06;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+header{background:var(--brand);color:var(--on);padding:56px 0 64px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#c46f7366,transparent 65%)}
+header .eyebrow{color:var(--gold)}
+header h1{font-size:clamp(40px,7vw,68px);margin:14px 0 16px;max-width:15ch}
+header h1 em{color:var(--gold)}
+header p{max-width:58ch;opacity:.9;margin:0 0 24px;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none}
+.btn-gold{background:var(--gold);color:#2a2620}
+.btn-line{border:1.5px solid #fbf6ec66;color:var(--on)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px;position:relative;z-index:1}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(32px,5vw,46px);margin:10px 0 14px}
+section > .wrap > p.lead{color:var(--muted);max-width:62ch;margin:0 0 26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card b.big{display:block;font-family:'Bodoni Moda',serif;font-size:34px;line-height:1;color:var(--brand);margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card h3{font-size:22px;margin-bottom:6px}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.ticks li{display:flex;gap:12px;align-items:flex-start}
+ul.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf6ec' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/13px no-repeat}
+ul.ticks b{display:block}
+ul.ticks span{color:var(--muted);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;align-items:stretch}
+.plan .who{margin:0;color:var(--muted);font-size:14.5px}
+.plan.maint{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:6px 28px;background:var(--soft)}
+.plan.maint h3{flex-basis:100%}
+.plan.maint .who{flex:1 1 240px}
+.plan.maint ul{flex:1 1 260px}
+.seo{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:22px}
+.seo h3{font-size:30px;margin-top:8px}
+@media (max-width:760px){.seo{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.plan.rec{border:2px solid var(--brand);box-shadow:0 26px 54px -34px #3c2f1a73;position:relative}
+.plan.rec .tag{position:absolute;top:-13px;left:22px;background:var(--brand);color:var(--on);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.plan h3{font-size:28px}
+.price{font-family:'Bodoni Moda',serif;font-size:36px;font-weight:600;line-height:1;color:var(--brand);white-space:nowrap}
+.price small{font:500 14px Manrope,sans-serif;color:var(--muted);margin-left:4px}
+.plan ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:15px;display:grid;gap:6px}
+.note{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;margin-top:18px}
+ol.time{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:t}
+ol.time li{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+ol.time li b{color:var(--accent);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+blockquote{margin:0;font-family:'Bodoni Moda',serif;font-size:24px;line-height:1.3;font-style:italic;color:var(--brand)}
+blockquote cite{display:block;margin-top:8px;font:500 14px Manrope,sans-serif;color:var(--muted);font-style:normal}
+.final{background:var(--brand);color:var(--on);border-radius:28px;padding:34px;margin:60px 0}
+.final h2{font-size:clamp(30px,4.6vw,42px);margin-bottom:10px}
+.final p{opacity:.9;margin:0 0 18px;max-width:58ch}
+footer{padding:0 0 50px;color:var(--muted);font-size:14px}
+@media print{header,.final{-webkit-print-color-adjust:exact;print-color-adjust:exact} .cta{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Website proposal · prepared by Shaldan</div>
+  <h1>A website as <em>polished</em> as your treatments.</h1>
+  <p>For Primp &amp; Coddle Aesthetics Spa, Westlands. How a new site turns your 10.8K followers and Google searches into booked treatments, and what it costs.</p>
+  <div class="cta"><a class="btn btn-gold" href="../">View your new website preview →</a><a class="btn btn-line" href="#packages">See packages</a></div>
+  <div class="meta"><span>📅 2 December 2026</span><span>📍 Aly's Centre, Westlands</span><span>★ 4.7 · 59 Google reviews · 10.8K on Instagram</span></div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="eyebrow">What I noticed</div>
+  <h2>You've built something special. Your website should show it.</h2>
+  <p class="lead">I went through your current website, your Instagram and your Google listing before building the preview. Your menu and SEO pages are a great start. Here's what's holding them back.</p>
+  <div class="cards">
+    <div class="card"><b class="big">"gmail"</b><p>Your web address, primpandcoddlegmail.com, reads like an email. It's easy to mistype, and on your Google listing it looks like a mistake rather than a website.</p></div>
+    <div class="card"><b class="big">2 addresses</b><p>Instagram links to primp-coddle-spa.lovable.app while Google shows the gmail address. Two addresses split your Google ranking and confuse clients.</p></div>
+    <div class="card"><b class="big">"We'll call"</b><p>Your booking form asks clients to wait for a phone call. No WhatsApp, no total, nothing instant. Many will DM a competitor instead.</p></div>
+    <div class="card"><b class="big">Hidden proof</b><p>Your 4.7★ from 59 reviews and 10.8K Instagram followers don't appear anywhere on your site, and 72 treatments come with no help choosing.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <div class="eyebrow">What your new website will do</div>
+    <h2>From "how much?" DMs to booked treatments.</h2>
+    <ul class="ticks">
+      <li><div><b>A treatment finder</b><span>Clients tap what they want to fix (glow, acne, hair-free, brows, relax) and see the right treatments and prices.</span></div></li>
+      <li><div><b>A booking bag that goes to WhatsApp</b><span>Clients add several treatments, see the total, pick a date and time, and send it to you ready-written. No waiting for a call.</span></div></li>
+      <li><div><b>A laser course planner</b><span>Choose areas, see the per-session and 10-session total and the finish date. It sells courses, not single sessions.</span></div></li>
+      <li><div><b>Signature rituals and gift cards</b><span>Bridal Glow, the Moroccan Reset and gift cards raise the average spend per visit.</span></div></li>
+      <li><div><b>Your proof, front and centre</b><span>4.7★ on Google, 10.8K on Instagram, 8+ years and your values, right where clients decide.</span></div></li>
+      <li><div><b>One proper web address</b><span>e.g. primpandcoddle.co.ke, used everywhere, with your current Google pages carried over so you don't lose rankings.</span></div></li>
+    </ul>
+  </div>
+  <div>
+    <div class="card" style="margin-top:40px"><blockquote>Your current site lists 72 treatments. The new one helps clients <i>choose</i> them, and book several at once.</blockquote></div>
+    <div class="note">Try it yourself: open the preview, tap <b>Find my treatment</b>, add a ritual to your booking and press send. That's exactly what your clients will see.</div>
+  </div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+  <div class="eyebrow">Packages</div>
+  <h2>Pick the website that fits where Primp &amp; Coddle is going.</h2>
+  <p class="lead">Every package includes the design in your preview, WhatsApp bookings and <b>free SEO</b>, so clients searching "hydrafacial in Nairobi" or "laser hair removal Westlands" find you. You pay the balance only once you're happy and the site is live.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Starter</h3>
+      <div class="price">KSh 18,000<small>one-off</small></div>
+      <p class="who">Your current site, rebuilt to book clients instantly.</p>
+      <ul>
+        <li>Refreshed design: full searchable menu with all prices, reviews, directions and open-now hours</li>
+        <li>Booking bag that sends multi-treatment bookings to WhatsApp</li>
+        <li>Works beautifully on phones</li>
+        <li>Linked from your Google listing and Instagram bio</li>
+        <li>Free hosting</li>
+        <li><b>Free SEO</b> (see below)</li>
+        <li>1 round of changes · live in 5 days</li>
+      </ul>
+    </div>
+    <div class="plan rec">
+      <span class="tag">Most popular</span>
+      <h3>Business</h3>
+      <div class="price">KSh 30,000<small>one-off</small></div>
+      <p class="who">Your own brand online, built to bring in new clients.</p>
+      <ul>
+        <li><b>Everything in Starter</b></li>
+        <li>Up to 5 pages, including the treatment finder and signature rituals</li>
+        <li>A proper web address, e.g. primpandcoddle.co.ke (first year included), with your old addresses redirected</li>
+        <li>Gift vouchers for birthdays and corporate gifts</li>
+        <li>Laser course planner to sell full courses</li>
+        <li>Offers banner you can change for promotions</li>
+        <li>Google listing tidy-up: website, services, hours, photos</li>
+        <li>2 rounds of changes · live in 7 days</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <h3>Premium</h3>
+      <div class="price">KSh 45,000<small>one-off</small></div>
+      <p class="who">For growing faster on Google and looking established.</p>
+      <ul>
+        <li><b>Everything in Business</b></li>
+        <li>Up to 10 pages, with your 9 existing Google pages (waxing, laser, SMP…) rebuilt and improved</li>
+        <li>3 helpful articles written for you (e.g. "Laser vs waxing: which is right for you?") to rank on Google</li>
+        <li>Professional email, e.g. bookings@primpandcoddle.co.ke, replacing the gmail address</li>
+        <li>M-PESA deposit step in bookings to cut no-shows</li>
+        <li>Photo and video gallery from your Instagram, plus visitor statistics with a monthly report for 3 months</li>
+        <li>3 rounds of changes · live in 10 days</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <h3>Signature</h3>
+      <div class="price">KSh 60,000<small>one-off</small></div>
+      <p class="who">A fully bespoke brand experience, done for you.</p>
+      <ul>
+        <li><b>Everything in Premium</b></li>
+        <li>Custom design with a logo refresh and brand colours</li>
+        <li>Professional copywriting for every page</li>
+        <li>6 Google-ranking articles instead of 3</li>
+        <li>English and Swahili versions of the site</li>
+        <li>Branded gift voucher and price list designs you can print or share</li>
+        <li><b>3 months of maintenance included</b> and priority support</li>
+        <li>Unlimited changes before launch · live in 14 days</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="seo">
+    <div>
+      <div class="eyebrow">Free SEO in every package</div>
+      <h3>So Google sends you clients, not just your followers.</h3>
+    </div>
+    <ul class="ticks">
+      <li><div><b>Local keywords on every page</b><span>Titles and descriptions written for searches like "hydrafacial Nairobi", "laser hair removal Westlands" and "ombre brows Nairobi".</span></div></li>
+      <li><div><b>Listed with Google</b><span>Your site submitted to Google Search Console with a sitemap, so it's found quickly.</span></div></li>
+      <li><div><b>Rich results</b><span>Business details marked up so Google can show your hours, location and rating.</span></div></li>
+      <li><div><b>Fast and mobile-friendly</b><span>Speed and phone-friendliness are ranking factors. Your site is built light.</span></div></li>
+      <li><div><b>Keep what you've earned</b><span>Your existing pages are redirected to the new address so you keep any Google ranking you've built.</span></div></li>
+    </ul>
+  </div>
+
+  <div class="plans" style="margin-top:16px">
+    <div class="plan maint">
+      <h3>Maintenance, only when you need it</h3>
+      <div class="price">KSh 5,000<small>per update</small></div>
+      <p class="who">No monthly fees. When you want something changed, WhatsApp me and it's done within 48 hours.</p>
+      <ul>
+        <li>New prices, offers or seasonal promotions</li>
+        <li>New photos or treatments added to the menu</li>
+        <li>A new section or page tweak</li>
+        <li>Fixes and a quick SEO check while I'm in there</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Payment:</b> 50% to start, 50% when the site is live. M-PESA is fine. <b>Hosting is free</b>; your web address renews at about KSh 1,500 a year from year two.</div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <div class="eyebrow">Timeline</div>
+    <h2>Live in 5 to 14 days.</h2>
+    <ol class="time">
+      <li><b>Day 0</b><span>You confirm your prices and send photos, plus the deposit.</span></li>
+      <li><b>Day 2</b><span>Your first version, ready to review on your phone (Starter; bigger packages take a little longer).</span></li>
+      <li><b>Next</b><span>Your changes made, articles and extra pages added.</span></li>
+      <li><b>Launch</b><span>Live, submitted to Google, and linked from your Google listing, Instagram and WhatsApp.</span></li>
+    </ol>
+  </div>
+  <div>
+    <div class="eyebrow">What I need from you</div>
+    <h2>Ten minutes of your time.</h2>
+    <ul class="ticks">
+      <li><div><b>Confirm your prices</b><span>The preview uses your current website's menu. Tell me anything that's changed.</span></div></li>
+      <li><div><b>Photos</b><span>Your treatment rooms, devices and results, or permission to use your Instagram photos.</span></div></li>
+      <li><div><b>Your best reviews</b><span>A few Google or WhatsApp reviews you're happy to show on the site.</span></div></li>
+      <li><div><b>Access to your current web address</b><span>So I can redirect it and keep your Google rankings, and register your new address.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="final">
+    <div class="eyebrow" style="color:var(--gold)">Next step</div>
+    <h2>Ready when you are.</h2>
+    <p>Reply on WhatsApp with <b>"Starter"</b>, <b>"Business"</b>, <b>"Premium"</b> or <b>"Signature"</b> and I'll send the M-PESA details and a short checklist. Have a question first? Just ask. Happy to adjust anything in the preview.</p>
+    <div class="cta" style="margin:0"><a class="btn btn-gold" href="../">Open your preview again</a></div>
+  </div>
+</div>
+<footer><div class="wrap">Prepared by Shaldan for Primp &amp; Coddle Aesthetics Spa · Prices valid for 30 days.</div></footer>
+</body>
+</html>
