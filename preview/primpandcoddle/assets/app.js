@@ -122,6 +122,13 @@ function renderBag(){
 }
 $("#bagList").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) toggle(b.dataset.rm, true); });
 
+// ---- site menu (every page, chosen from one Menu button) ----
+const mPanel = $("#mPanel"), mScrim = $("#mScrim"), menuBtn = $("#menuBtn");
+function openMenu(on = true){ mPanel.classList.toggle("on", on); mScrim.classList.toggle("on", on); mPanel.setAttribute("aria-hidden", !on); menuBtn.setAttribute("aria-expanded", on); document.body.style.overflow = on ? "hidden" : ""; if (on) setTimeout(() => $("#mClose").focus(), 300); }
+menuBtn.onclick = () => openMenu(); $("#mClose").onclick = () => openMenu(false); mScrim.onclick = () => openMenu(false);
+mPanel.addEventListener("click", e => { if (e.target.closest("a")) openMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") openMenu(false); });
+
 // ---- drawer ----
 const drawer = $("#drawer"), scrim = $("#scrim");
 function openBag(on = true){ drawer.classList.toggle("on", on); scrim.classList.toggle("on", on); drawer.setAttribute("aria-hidden", !on); document.body.style.overflow = on ? "hidden" : ""; if (on) setTimeout(() => $("#dClose").focus(), 300); }
