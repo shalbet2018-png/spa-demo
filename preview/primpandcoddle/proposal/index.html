@@ -33,6 +33,11 @@ header p{max-width:58ch;opacity:.9;margin:0 0 24px;font-size:18px}
 section{padding:60px 0;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(32px,5vw,46px);margin:10px 0 14px}
 section > .wrap > p.lead{color:var(--muted);max-width:62ch;margin:0 0 26px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pg{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:transform .2s,box-shadow .2s}
+.pg:hover{transform:translateY(-2px);box-shadow:0 18px 36px -26px rgba(60,20,20,.5)}
+.pg b{font-size:16px}.pg span{color:var(--muted);font-size:13.5px}.pg i{font-style:normal;font-weight:800;font-size:13px;color:var(--accent);margin-top:6px}
+.pg.home{background:var(--brand);color:var(--on);border-color:var(--brand)}.pg.home span{color:#cdb9b0}.pg.home i{color:var(--gold)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .card b.big{display:block;font-family:'Bodoni Moda',serif;font-size:34px;line-height:1;color:var(--brand);margin-bottom:8px}
@@ -83,7 +88,7 @@ footer{padding:0 0 50px;color:var(--muted);font-size:14px}
   <div class="eyebrow">Website proposal · prepared by Shaldan</div>
   <h1>A website as <em>polished</em> as your treatments.</h1>
   <p>For Primp &amp; Coddle Aesthetics Spa, Westlands. How a new site turns your 10.8K followers and Google searches into booked treatments, and what it costs.</p>
-  <div class="cta"><a class="btn btn-gold" href="../">View your new website preview →</a><a class="btn btn-line" href="#packages">See packages</a></div>
+  <div class="cta"><a class="btn btn-gold" href="../">View your new website preview →</a><a class="btn btn-line" href="#pages">See all 12 pages</a><a class="btn btn-line" href="#packages">See packages</a></div>
   <div class="meta"><span>📅 2 December 2026</span><span>📍 Aly's Centre, Westlands</span><span>★ 4.7 · 59 Google reviews · 10.8K on Instagram</span></div>
 </div></header>
 
@@ -106,6 +111,7 @@ footer{padding:0 0 50px;color:var(--muted);font-size:14px}
     <div class="eyebrow">What your new website will do</div>
     <h2>From "how much?" DMs to booked treatments.</h2>
     <ul class="ticks">
+      <li><div><b>A simple Menu button</b><span>One tap opens every page with its starting price, so clients pick exactly the treatment they want instead of scrolling one long page.</span></div></li>
       <li><div><b>A page for every treatment</b><span>11 treatment pages (laser, Hydrafacials, waxing, brows, lashes, nails, massage, Moroccan bath, tattoo removal, skin tags, SMP), each with prices, FAQs and booking, at the same addresses as your current Google pages.</span></div></li>
       <li><div><b>A treatment finder</b><span>Clients tap what they want to fix (glow, acne, hair-free, brows, relax) and see the right treatments and prices.</span></div></li>
       <li><div><b>A booking bag that goes to WhatsApp</b><span>Clients add several treatments, see the total, pick a date and time, and send it to you ready-written. No waiting for a call.</span></div></li>
@@ -117,8 +123,15 @@ footer{padding:0 0 50px;color:var(--muted);font-size:14px}
   </div>
   <div>
     <div class="card" style="margin-top:40px"><blockquote>Your current site lists 72 treatments. The new one helps clients <i>choose</i> them, and book several at once.</blockquote></div>
-    <div class="note">Try it yourself: open the preview, tap <b>Find my treatment</b>, open a treatment page like <b>Laser Hair Removal</b>, add a few treatments and press send. Your booking follows you from page to page, exactly as your clients will see it.</div>
+    <div class="note">Try it yourself: open the preview, tap <b>☰ Menu</b> and choose a treatment page like <b>Laser Hair Removal</b>. Add a few treatments, switch pages from the Menu, then press send. Your booking follows you from page to page, exactly as your clients will see it.</div>
   </div>
+</div></section>
+
+<section id="pages"><div class="wrap">
+  <div class="eyebrow">Your new site, page by page</div>
+  <h2>12 pages, all one tap away in the Menu.</h2>
+  <p class="lead">Each treatment page uses the same address as your current Google page, so the rankings you've built carry over. Open any of them below.</p>
+  <div class="pgrid"><a class="pg home" href="../"><b>Home</b><span>Treatment finder, rituals &amp; full price list</span><i>Open page →</i></a><a class="pg" href="../laser-hair-removal-in-westlands-nairobi/"><b>Laser Hair Removal</b><span>From KSh 3,000 · course planner</span><i>Open page →</i></a><a class="pg" href="../facials-in-westlands-nairobi/"><b>Hydrafacials &amp; Facials</b><span>From KSh 4,500 · Hydrafacial comparison</span><i>Open page →</i></a><a class="pg" href="../waxing-in-westlands-nairobi/"><b>Waxing</b><span>From KSh 400 · waxing vs laser</span><i>Open page →</i></a><a class="pg" href="../ombre-brows-in-westlands-nairobi/"><b>Ombre Brows</b><span>From KSh 300 · touch-up prices</span><i>Open page →</i></a><a class="pg" href="../lash-extensions-in-westlands-nairobi/"><b>Lash Extensions</b><span>From KSh 2,000</span><i>Open page →</i></a><a class="pg" href="../nails-in-westlands-nairobi/"><b>Nails</b><span>From KSh 1,000</span><i>Open page →</i></a><a class="pg" href="../massage-in-westlands-nairobi/"><b>Massage</b><span>From KSh 1,500 · rituals</span><i>Open page →</i></a><a class="pg" href="../moroccan-bath-in-westlands-nairobi/"><b>Moroccan Bath</b><span>From KSh 1,000 · rituals</span><i>Open page →</i></a><a class="pg" href="../laser-tattoo-removal-in-westlands-nairobi/"><b>Laser Tattoo Removal</b><span>Priced at consultation</span><i>Open page →</i></a><a class="pg" href="../skin-tag-removal-in-nairobi/"><b>Skin Tag &amp; Mole Removal</b><span>From KSh 2,000</span><i>Open page →</i></a><a class="pg" href="../scalp-micropigmentation-in-westlands-nairobi/"><b>Scalp Micropigmentation</b><span>Priced at consultation</span><i>Open page →</i></a></div>
 </div></section>
 
 <section id="packages"><div class="wrap">
