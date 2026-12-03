@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How a website grows The Veranda's sales</title>
+<meta name="description" content="Proposal for The Veranda Cafe, Kilimani: how a website brings in more orders, what we'll build, packages and prices.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="How a website grows The Veranda's sales">
+<meta property="og:description" content="11 concrete ways your own website brings in more orders, and what it costs.">
+<meta property="og:image" content="../img/legeemat-cafe.jpg">
+<meta name="theme-color" content="#2b1a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f7eee2;--sand2:#efe0cc;--card:#fffaf3;--coffee:#2b1a12;--terra:#c2522d;--saffron:#e8a33d;--teal:#2f8f8a;--muted:#7a6656;--line:#e7d7c2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--coffee);font:16.5px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+em{font-style:italic;color:var(--terra)}
+.ar{font-family:'Reem Kufi',sans-serif;font-weight:700;direction:rtl;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--terra)}
+.pat{background-color:var(--coffee);background-image:radial-gradient(circle at 50% 50%,#ffffff10 2px,transparent 2.5px),linear-gradient(45deg,#ffffff08 25%,transparent 25%,transparent 75%,#ffffff08 75%),linear-gradient(-45deg,#ffffff08 25%,transparent 25%,transparent 75%,#ffffff08 75%);background-size:28px 28px}
+header.hero{color:var(--sand);padding:60px 0 70px}
+header .ar{color:var(--saffron);font-size:20px}
+header h1{font-size:clamp(40px,6.6vw,74px);margin:12px 0 18px;max-width:17ch}
+header h1 em{color:var(--saffron)}
+header p{max-width:60ch;color:#e3cfb8;font-size:18.5px;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#d9c1a5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:14px 24px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn-terra{background:var(--terra);color:#fff}.btn-saff{background:var(--saffron);color:var(--coffee)}.btn-line{border:1.5px solid var(--coffee);color:var(--coffee)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(32px,5vw,50px);margin:10px 0 14px}
+.lead{color:var(--muted);max-width:64ch;margin:0 0 28px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;counter-reset:w}
+.way{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;position:relative}
+.way::before{counter-increment:w;content:counter(w);position:absolute;top:18px;right:20px;font-family:'DM Serif Display',serif;font-size:40px;color:var(--sand2);line-height:1}
+.way h3{font-size:23px;margin:0 36px 8px 0}
+.way p{margin:0;color:var(--muted);font-size:15px}
+.way .do{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--coffee)}
+.way .do b{color:var(--teal)}
+.math{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+@media (max-width:820px){.math{grid-template-columns:1fr}}
+.calc{background:var(--coffee);color:var(--sand);border-radius:26px;padding:28px}
+.calc .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #ffffff2a;font-size:15.5px}
+.calc .row b{color:var(--saffron)}
+.calc .big{font-family:'DM Serif Display',serif;font-size:56px;color:var(--saffron);line-height:1;margin:16px 0 6px}
+.calc small{color:#cbb49b}
+.note{background:var(--sand2);border-radius:18px;padding:18px 20px;font-size:15px}
+.see{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+@media (max-width:820px){.see{grid-template-columns:1fr}}
+.shots{position:relative;height:340px}
+.shots img{position:absolute;border:8px solid #fff;border-bottom-width:28px;border-radius:6px;box-shadow:0 26px 46px -26px #000;object-fit:cover}
+.s1{width:58%;height:78%;left:0;top:0;transform:rotate(-4deg)}.s2{width:50%;height:62%;right:4%;top:8%;transform:rotate(5deg)}.s3{width:44%;height:52%;left:28%;bottom:0;transform:rotate(-1deg)}
+ul.ticks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+ul.ticks li{display:flex;gap:10px}ul.ticks li::before{content:"✓";color:var(--teal);font-weight:800}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.plan.rec{border:2px solid var(--terra);position:relative;box-shadow:0 26px 54px -34px rgba(60,30,10,.55)}
+.plan.rec .tag{position:absolute;top:-13px;left:20px;background:var(--terra);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.plan h3{font-size:27px}
+.price{font-family:'DM Serif Display',serif;font-size:36px;color:var(--terra);line-height:1;white-space:nowrap}
+.price small{font:600 13px Manrope,sans-serif;color:var(--muted);margin-left:4px}
+.plan .who{margin:0;color:var(--muted);font-size:14px}
+.plan ul{margin:4px 0 0;padding-left:18px;font-size:14.5px;display:grid;gap:6px}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media (max-width:760px){.extra{grid-template-columns:1fr}}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.xcard h3{font-size:24px;margin-bottom:6px}.xcard p{margin:0;color:var(--muted);font-size:15px}
+ol.time{list-style:none;padding:0;margin:0}
+ol.time li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+ol.time li b{color:var(--terra);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+.final{color:var(--sand);border-radius:28px;padding:34px;margin:56px 0}
+.final h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:10px}
+.final p{color:#e3cfb8;margin:0 0 18px;max-width:60ch}
+footer{padding:0 0 50px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero pat"><div class="wrap">
+  <span class="ar">كافيه البرندة</span>
+  <h1>How your own website will bring The Veranda <em>more orders.</em></h1>
+  <p>You asked a great question: how will a website actually improve your sales? Here's the honest answer, point by point, with exactly what we'll build for each one. Your preview is further down, built from your own WhatsApp catalogue.</p>
+  <div class="meta"><span>Prepared by Shaldan · 3 December 2026</span><span>★ 4.8 · 58 Google reviews</span><span>📍 Kilimani Souk</span></div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="eyebrow">How it grows your sales</div>
+  <h2>11 ways a website turns into money for The Veranda.</h2>
+  <p class="lead">Each point below is something real we'll set up for you, not a promise. The green line under each one is exactly what we do.</p>
+  <div class="ways">
+    <div class="way"><h3>Get found by people who don't know you yet</h3><p>People in Nairobi search Google for "Sudanese food Nairobi", "café in Kilimani" or "where to get Moganan tea". Right now your Google listing sends them to Instagram, where there's no menu with prices and no easy way to order, so many give up.</p><div class="do"><b>What we do:</b> a fast website with those searches written into every page (free SEO), submitted to Google and linked from your Google listing.</div></div>
+    <div class="way"><h3>A menu anyone can open in one tap</h3><p>Your WhatsApp catalogue is great, but people need WhatsApp open to browse it, and it can't be shared on Google, Instagram or with a friend easily.</p><div class="do"><b>What we do:</b> your full menu with your own photos and prices on one link that opens on any phone, for Instagram bio, Google, posters and table QR codes.</div></div>
+    <div class="way"><h3>Orders arrive complete, every time</h3><p>Back-and-forth chats ("which size?", "where are you?", "how much?") lose customers and slow your team down. One reviewer even complained about unclear delivery details.</p><div class="do"><b>What we do:</b> customers pick items, sizes and quantities, choose pickup, delivery or dine-in, add their location and time, and the order lands on your WhatsApp fully written with the total.</div></div>
+    <div class="way"><h3>Bigger orders with combos</h3><p>When people see "Tea time, the Sudanese way" or "Share with friends" as one tap, they add more than they planned.</p><div class="do"><b>What we do:</b> ready-made combos from your menu (e.g. Moganan tea + caramel legeemat KSh 510, large chicken pizza + baklava KSh 1,500) and "+ Add" on every item.</div></div>
+    <div class="way"><h3>Keep 100% of every order</h3><p>Delivery apps typically take around 20–30% of every order. Orders from your own website come straight to you.</p><div class="do"><b>What we do:</b> a "Delivery" option in your own order form, so regulars order from you directly instead of through an app.</div></div>
+    <div class="way"><h3>Turn "hidden gem" into easy to find</h3><p>Reviewers love you but say you're "a bit hidden". People who can't find you go somewhere else.</p><div class="do"><b>What we do:</b> a "Find us" section with a Google Maps button, directions inside Kilimani Souk and your opening hours, plus your Valley Arcade branch.</div></div>
+    <div class="way"><h3>Win the late-night crowd</h3><p>You're open until midnight, when most cafés are closed. That's a big advantage nobody knows about.</p><div class="do"><b>What we do:</b> "Open until midnight" front and centre, and late-evening order times in the order form.</div></div>
+    <div class="way"><h3>Let your 4.8★ do the selling</h3><p>First-time customers trust other customers. Your reviews ("Best Sudanese food in Nairobi for fair prices!") are your best advert.</p><div class="do"><b>What we do:</b> your rating and best Google reviews on the homepage, right next to the order button.</div></div>
+    <div class="way"><h3>Fewer disappointed customers</h3><p>A reviewer came back several times and found koshary was out. Telling people before they come keeps their trust.</p><div class="do"><b>What we do:</b> "Today's specials" and "sold out today" labels you can update by WhatsApping us.</div></div>
+    <div class="way"><h3>Speak to everyone: English and Arabic</h3><p>You serve the Sudanese community and curious Nairobi locals. Both should feel at home.</p><div class="do"><b>What we do:</b> English with Arabic dish names on the menu, and a full Arabic version in the bigger packages.</div></div>
+    <div class="way"><h3>Look like the brand you already are</h3><p>"Feels like Sudan" is a strong brand. A proper website with your own address (e.g. theverandacafe.co.ke) makes you look established to new customers and corporate orders.</p><div class="do"><b>What we do:</b> a design built around your logo, colours and photos, on your own web address.</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap math">
+  <div>
+    <div class="eyebrow">What it could mean</div>
+    <h2>It pays for itself fast.</h2>
+    <p class="lead" style="margin-bottom:16px">Google says most customers spend KSh 500–1,000 at The Veranda. Here's a simple example with a conservative number of extra orders.</p>
+    <div class="note">This is an example, not a guarantee. Results depend on your menu, prices and how often you share your link. The more you put the link in your Instagram bio, Google listing and on table cards, the faster it grows.</div>
+  </div>
+  <div class="calc">
+    <div class="row"><span>Extra orders a day from the website</span><b>3</b></div>
+    <div class="row"><span>Average order</span><b>KSh 700</b></div>
+    <div class="row"><span>Days a month</span><b>30</b></div>
+    <div class="big">KSh 63,000</div>
+    <small>extra sales a month in this example, so the Business package (KSh 30,000) pays for itself in about two weeks.</small>
+  </div>
+</div></section>
+
+<section><div class="wrap see">
+  <div>
+    <div class="eyebrow">See it working</div>
+    <h2>We already built your preview.</h2>
+    <p class="lead" style="margin-bottom:16px">Built from your WhatsApp catalogue: your own photos, real prices, and all your sections (pizza, fatera, legeemat, snacks, desserts and drinks). Try it like a customer would.</p>
+    <ul class="ticks"><li>Tap a size, add a few items or a combo</li><li>Open "Your order", choose Pickup, Delivery or Dine-in</li><li>Press send and see the WhatsApp message you'd receive</li></ul>
+    <a class="btn btn-terra" href="../">Open your website preview →</a>
+  </div>
+  <div class="shots" aria-hidden="true"><img class="s1" src="../img/legeemat-cafe.jpg" alt=""><img class="s2" src="../img/fatera.jpg" alt=""><img class="s3" src="../img/kushari.jpg" alt=""></div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+  <div class="eyebrow">Packages</div>
+  <h2>Pick what fits The Veranda.</h2>
+  <p class="lead">Every package includes the design in your preview, WhatsApp ordering and <b>free SEO</b>. You pay the balance only once you're happy and the site is live.</p>
+  <div class="plans">
+    <div class="plan"><h3>Starter</h3><div class="price">KSh 18,000<small>one-off</small></div><p class="who">Your menu online and taking orders, fast.</p>
+      <ul><li>One-page site: full menu with your photos and prices</li><li>Order form to WhatsApp: pickup, delivery or dine-in</li><li>Reviews, map and hours</li><li>Linked from Google and Instagram</li><li>Free hosting · <b>free SEO</b></li><li>1 round of changes · live in 5 days</li></ul></div>
+    <div class="plan rec"><span class="tag">Most popular</span><h3>Business</h3><div class="price">KSh 30,000<small>one-off</small></div><p class="who">Your own brand online, built to sell more.</p>
+      <ul><li><b>Everything in Starter</b></li><li>Your own web address, e.g. theverandacafe.co.ke (first year included)</li><li>Combos and "Start here" section to raise order size</li><li>Specials and "sold out today" labels</li><li>Kilimani Souk and Valley Arcade branches</li><li>Google listing tidy-up: website, menu, hours, photos</li><li>2 rounds of changes · live in 7 days</li></ul></div>
+    <div class="plan"><h3>Premium</h3><div class="price">KSh 45,000<small>one-off</small></div><p class="who">For growing faster on Google.</p>
+      <ul><li><b>Everything in Business</b></li><li>Full Arabic version of the site</li><li>A page for each section (pizza, fatera, legeemat, sweets, drinks) to rank on Google</li><li>3 articles written for you (e.g. "What is Moganan tea?")</li><li>Table QR code design linking to your menu</li><li>Visitor statistics with a monthly report for 3 months</li><li>3 rounds of changes · live in 10 days</li></ul></div>
+    <div class="plan"><h3>Signature</h3><div class="price">KSh 60,000<small>one-off</small></div><p class="who">The full brand experience, done for you.</p>
+      <ul><li><b>Everything in Premium</b></li><li>Custom design and brand touch-up</li><li>Professional writing for every page</li><li>6 Google-ranking articles</li><li>Printable menu and poster designs to match</li><li><b>3 months of maintenance included</b></li><li>Unlimited changes before launch · live in 14 days</li></ul></div>
+  </div>
+  <div class="extra">
+    <div class="xcard"><h3>Free SEO in every package</h3><p>Google-friendly titles and descriptions for searches like "Sudanese food Nairobi" and "café Kilimani", site submitted to Google, your business details marked up so Google can show your rating and hours, and a fast, phone-friendly build.</p></div>
+    <div class="xcard"><h3>Maintenance: KSh 5,000, only when you need it</h3><p>No monthly fees. New prices, new dishes, specials or photos? WhatsApp me and it's done within 48 hours for KSh 5,000 per update. Hosting is free; your web address renews at about KSh 1,500 a year from year two.</p></div>
+  </div>
+  <p class="lead" style="margin-top:18px"><b>Payment:</b> 50% to start, 50% when the site is live. M-PESA is fine.</p>
+</div></section>
+
+<section><div class="wrap two">
+  <div><div class="eyebrow">Timeline</div><h2>Live in 5 to 14 days.</h2>
+    <ol class="time"><li><b>Day 0</b><span>You confirm prices and pick a package, plus the deposit.</span></li><li><b>Day 2</b><span>Your site, ready to review on your phone.</span></li><li><b>Next</b><span>Your changes made, extra pages and Arabic added.</span></li><li><b>Launch</b><span>Live, submitted to Google, linked from your Google listing, Instagram and WhatsApp.</span></li></ol></div>
+  <div><div class="eyebrow">What I need from you</div><h2>Ten minutes.</h2>
+    <ul class="ticks"><li>Confirm your prices and anything missing from the catalogue (juices, zalabya, Qimate…)</li><li>Your opening hours and delivery areas</li><li>A few photos of the café, or OK to use your Instagram photos</li><li>Your logo file and the web address you'd like</li></ul></div>
+</div></section>
+
+<div class="wrap"><div class="final pat">
+  <div class="eyebrow" style="color:var(--saffron)">Next step</div>
+  <h2>Ready to grow The Veranda?</h2>
+  <p>Reply on WhatsApp with <b>"Starter"</b>, <b>"Business"</b>, <b>"Premium"</b> or <b>"Signature"</b> and I'll send the M-PESA details and a short checklist. Happy to adjust anything in the preview first.</p>
+  <a class="btn btn-saff" href="../">Open your preview again</a>
+</div></div>
+<footer><div class="wrap">Prepared by Shaldan for The Veranda Cafe · كافيه البرندة · Prices valid for 30 days.</div></footer>
+</body>
+</html>
