@@ -28,7 +28,7 @@
 .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
 .item{padding:16px 18px 18px;display:flex;flex-direction:column;perspective:800px;transition:transform .25s,box-shadow .25s}
 .item:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(47,74,18,.18)}
-.stage{position:relative;height:220px;display:grid;place-items:center;transform-style:preserve-3d}
+.stage{position:relative;height:250px;margin:-6px -8px 0;display:grid;place-items:center;transform-style:preserve-3d}
 .stage::after{content:"";position:absolute;bottom:12px;left:50%;width:90px;height:16px;margin-left:-45px;border-radius:50%;background:rgba(47,74,18,.28);filter:blur(4px);animation:shadow 4s ease-in-out infinite;animation-delay:var(--d)}
 .float{animation:bob 4s ease-in-out infinite;animation-delay:var(--d);transform-style:preserve-3d}
 .float svg{display:block;height:180px;animation:turn 7s ease-in-out infinite;animation-delay:var(--d);filter:drop-shadow(0 14px 12px rgba(47,74,18,.22))}
@@ -49,6 +49,7 @@
 .none{text-align:center;padding:40px 0;font-weight:700}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none}
 .bar button{width:100%;justify-content:space-between}
+.has-p3d .stage::after{display:none}
 @media(max-width:700px){.bar.on{display:block}.wafab{bottom:84px}.tools{top:70px}}
 </style>
 </head>
@@ -92,6 +93,7 @@
 <footer class="end"><div class="bead" style="margin:-26px 0 22px"></div><div class="wrap"><span>© Kitengela Naturals · Room 8, opposite Quickmart, Kitengela CBD · 0705 145102</span><span>Preview by Shaldan</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../assets/knmodels.js"></script>
 <script src="../assets/kn3d.js"></script>
 <script src="../assets/shop.js"></script>
 <script>
@@ -105,7 +107,7 @@
   function card(p, i) {
     const d = `-${(i * 0.37) % 4}s`;
     return `<article class="glass item reveal" style="--d:${d}">
-      <div class="stage"><span class="orb" style="background:${beadCols[i % 5]}"></span><div class="float">${art(p)}</div></div>
+      <div class="stage"><div class="p3d" data-id="${p.id}"></div><div class="float">${art(p)}</div></div>
       <h3>${esc(p.n)}${p.real ? '<span class="real">from your posts</span>' : ""}</h3>
       <p>${esc(p.d)}</p>
       <div class="buy"><b>${kes(p.p)}</b><button class="btn b-ink" data-add="${p.id}" aria-label="Add ${esc(p.n)} to bag">Add</button></div>
@@ -128,5 +130,6 @@
   chips(); list(); paint();
 }
 </script>
+<script src="../assets/viewer.js"></script>
 </body>
 </html>

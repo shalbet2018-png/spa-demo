@@ -114,7 +114,22 @@
     const q = new T.Mesh(new T.CylinderGeometry(0.015, 0.03, 4, 6), M.cream); q.position.y = -0.1; g.add(q);
     return g;
   }
-  const makers = [() => bottle(M.amber), pump, beads, jar, dropper, () => leaf(false), feather, () => leaf(true), drop, coconut, () => bottle(M.green), beads, () => leaf(false), feather, drop];
+  // realistic packs (same models as the menu) when available
+  const KN = window.KNM;
+  if (KN) { scene.environment = KN.env(R); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 0.95; }
+  const SAMPLES = [
+    { k: "bottle", n: "Cinta Clarifying Shampoo", c: "Haircare", col: "#2b6fd1" },
+    { k: "dropper", n: "Tricia's Naturals Hair Oil", c: "Haircare", col: "#a8571a" },
+    { k: "jar", n: "Cold-Pressed Coconut Oil", c: "Skincare", col: "#ffffff", glass: 1, fill: "#fbf8ef", lid: "gold" },
+    { k: "pouch", n: "Moringa Powder", c: "Wellness", col: "#6f9a2e" },
+    { k: "tube", n: "Pure Aloe Vera Gel", c: "Skincare", col: "#8fd16a" },
+    { k: "perfume", n: "Weekend Barrier Perfume", c: "Fragrance", col: "#d6312b", size: "50 ml" },
+    { k: "tub", n: "Cantu Shea Butter Leave-In Cream", c: "Haircare", col: "#f3c22c" },
+    { k: "bottle", n: "Black Seed Oil", c: "Health", col: "#1a1a1a", glass: 1, tint: "#3a2410", fill: "#1a1208" }
+  ];
+  let si = 0;
+  const pack = fallback => KN ? () => KN.build(SAMPLES[si++ % SAMPLES.length]) : fallback;
+  const makers = [pack(() => bottle(M.amber)), pack(pump), beads, pack(jar), pack(dropper), () => leaf(false), feather, () => leaf(true), drop, coconut, pack(() => bottle(M.green)), beads, () => leaf(false), feather, drop];
 
   const items = [], N = mode === "menu" ? 30 : 18, H = 12;
   let rnd = 7; const rand = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
@@ -124,7 +139,7 @@
     const x = mode === "menu" ? (rand() * 2 - 1) * 13 : side * (5 + rand() * 8);
     const z = -8 + rand() * 10;
     const s = 0.55 + rand() * 0.6;
-    o.scale.setScalar(s);
+    o.scale.multiplyScalar(s * (o.userData.halfH ? 1.15 : 1));
     o.rotation.set(rand() * 6, rand() * 6, rand() * 6);
     o.userData = { x, y: (rand() * 2 - 1) * H, z, ph: rand() * 6.28, amp: 0.3 + rand() * 0.6, sp: 0.4 + rand() * 0.7,
       rx: (rand() - 0.5) * 0.9, ry: 0.25 + rand() * 0.7, rz: (rand() - 0.5) * 0.5, par: 0.4 + (z + 8) / 10 };
@@ -134,12 +149,14 @@
   // home: one big hero bottle; menu: a ring of hero items orbiting the title
   let hero = null;
   if (mode === "home") {
-    hero = bottle(M.amber); hero.scale.setScalar(1.75); scene.add(hero);
-    if (cvs.dataset.logo) {   // their logo as the front label of the hero bottle
-      const tex = new T.TextureLoader().load(cvs.dataset.logo); if (T.sRGBEncoding) tex.encoding = T.sRGBEncoding;
-      const front = new T.Mesh(new T.CylinderGeometry(0.88, 0.88, 1.3, 40, 1, true, -0.85, 1.7), new T.MeshStandardMaterial({ map: tex, roughness: 0.45 }));
-      front.position.y = -0.4; hero.add(front);
-    }
+    hero = new T.Group(); scene.add(hero);
+    if (KN) {   // a real amber glass bottle with their logo as the label
+      const c = document.createElement("canvas"); c.width = 1024; c.height = 700;
+      const g = c.getContext("2d"); g.fillStyle = "#e9f3d2"; g.fillRect(0, 0, 1024, 700);
+      const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8;
+      const img = new Image(); img.onload = () => { g.drawImage(img, 162, 0, 700, 700); tex.needsUpdate = true; }; img.src = cvs.dataset.logo || "";
+      hero.add(KN.build({ k: "bottle", n: "Kitengela Naturals", c: "Haircare", col: "#a8571a", glass: 1, tint: "#8a4512", fill: "#c77a26" }, { logo: tex }));
+    } else hero.add(bottle(M.amber));
     const l1 = leaf(false), l2 = leaf(true); l1.position.set(1.6, -1.4, -0.6); l1.rotation.z = -0.8; l2.position.set(-1.4, -1.9, 0.4); l2.rotation.z = 0.9; hero.add(l1, l2);
   }
 
@@ -151,8 +168,8 @@
     w = innerWidth; h = innerHeight;
     R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
     if (hero) {
-      if (w > 900) { hero.position.set(4.4, -0.4, 3); hero.scale.setScalar(1.75); }
-      else { hero.position.set(2.6, -4.6, 0); hero.scale.setScalar(1.15); }
+      if (w > 900) { hero.position.set(4.4, -0.4, 3); hero.scale.setScalar(KN ? 2.3 : 1.75); }
+      else { hero.position.set(2.6, -4.6, 0); hero.scale.setScalar(KN ? 1.5 : 1.15); }
     }
   }
   addEventListener("resize", size); size();
