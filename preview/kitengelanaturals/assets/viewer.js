@@ -40,6 +40,22 @@
   let W = 0, H = 0, last = performance.now(), t = 0;
   const header = document.querySelector(".top"), tools = document.querySelector(".tools");
 
+  // PDF mode (?pdf): save each pack as a still image inside its box, so printing shows real 3D packs
+  if (/[?&]pdf\b/.test(location.search)) {
+    R.setPixelRatio(1.5); R.setScissorTest(false);
+    const SW = 480, SH = 560; R.setSize(SW, SH, false);
+    for (const el of document.querySelectorAll(".p3d[data-id]")) {
+      const g = model(el.dataset.id); if (!g) continue;
+      g.rotation.set(0.04, -0.45, 0); g.position.y = 0; scene.add(g);
+      R.setViewport(0, 0, SW, SH); R.clear(); cam.aspect = SW / SH; cam.position.set(0, 0.55, 7.4); cam.updateProjectionMatrix(); cam.lookAt(0, -0.05, 0);
+      R.render(scene, cam);
+      const img = new Image(); img.alt = ""; img.src = cvs.toDataURL("image/png");
+      img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain";
+      el.appendChild(img); scene.remove(g);
+    }
+    cvs.remove(); document.documentElement.classList.add("pdf-ready");
+    return;
+  }
   function frame(now) {
     const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
     const w = document.documentElement.clientWidth, h = innerHeight;

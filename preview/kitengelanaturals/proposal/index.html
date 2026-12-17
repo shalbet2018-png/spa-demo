@@ -79,6 +79,37 @@ ol.time li b{color:var(--leaf2);font-size:14px}
 .final h2{color:var(--pale)}
 .final p{color:#d9e6c4;max-width:60ch}
 .foot{padding:0 0 50px;color:#557030;font-size:14px}
+@media print{
+  @page{size:A4;margin:10mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{font-size:14px}
+  body{background:var(--bg)}
+  .wafab,#view3d{display:none!important}
+  .hero{padding:30px 0 34px}
+  .hero h1{font-size:42px}
+  .hero .logo{width:210px}
+  section{padding:26px 0}
+  h2{font-size:30px;break-after:avoid}
+  .lead{margin-bottom:16px}
+  .ways{grid-template-columns:1fr 1fr;gap:10px}
+  .way{padding:16px}
+  .way,.plan,.xcard,.calc,.note,.final,.slot,.shelf,ol.time li{break-inside:avoid}
+  .plans{grid-template-columns:1fr 1fr}
+  .btn{box-shadow:none}
+  .final{margin:24px 0}
+  .kick,.lead{break-after:avoid}
+  #packages{break-before:page}
+  .slot{height:150px}
+  section:has(.two){break-before:page}
+  .two{display:block}
+  .two>div{break-inside:avoid;margin-bottom:20px}
+  .way.flag{padding-top:40px}
+  .way.flag::after{top:12px;left:16px}
+  .way.flag::before{top:12px}
+  .lead{break-inside:avoid}
+  .plan .tag{top:10px;left:auto;right:14px}
+  .plan.rec h3{margin-top:14px}
+}
 </style>
 </head>
 <body>
