@@ -198,7 +198,7 @@ ${s.extra}
 ${foot(s)}
 ${libs("")}
 <script>shell(); $("#picks").innerHTML = ${JSON.stringify(s.picks)}.map(byId).map(card).join(""); builder(); reveal();</script>
-<script src="../shared3d/bg.js?v=3"></script><script src="../shared3d/viewer.js?v=3"></script>
+<script src="../shared3d/bg.js?v=5"></script><script src="../shared3d/viewer.js?v=3"></script>
 </body>
 </html>
 `);
@@ -212,12 +212,12 @@ ${bar(s, "../", "menu")}
 ${foot(s)}
 ${libs("../")}
 <script>shell(); menu();</script>
-<script src="../../shared3d/bg.js?v=3"></script><script src="../../shared3d/viewer.js?v=3"></script>
+<script src="../../shared3d/bg.js?v=5"></script><script src="../../shared3d/viewer.js?v=3"></script>
 </body>
 </html>
 `);
   const P = s.p, k = P.pk, li = a => a.map(x => `<li>${x}</li>`).join("");
-  writeFileSync(`preview/${s.slug}/proposal/index.html`, `${head(s, "../", P.title, `Proposal for ${s.name}: how a website brings in more customers, what we build, and what it costs.`, `<meta name="robots" content="noindex">\n`)}<link rel="stylesheet" href="../../shared3d/proposal.css?v=5">
+  writeFileSync(`preview/${s.slug}/proposal/index.html`, `${head(s, "../", P.title, `Proposal for ${s.name}: how a website brings in more customers, what we build, and what it costs.`, `<meta name="robots" content="noindex">\n`)}<link rel="stylesheet" href="../../shared3d/proposal.css?v=6">
 </head>
 <body>
 <header class="phero solid"><div class="wrap"><div><div class="kick">Website proposal for ${s.name}</div><h1>${P.h1.replace(/<\/?em>/g, "")}</h1><p>${P.intro}</p><div class="meta"><span>Prepared by Shaldan, 30 December 2026</span>${P.facts.map(f => `<span>${f}</span>`).join("")}</div></div><div class="heroStage" aria-hidden="true">${p3(s.hero)}</div></div></header>

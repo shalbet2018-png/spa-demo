@@ -15,20 +15,27 @@
   });
   const BOB = 5, GAP = 12, AIR = small ? 70 : 130, items = []; let W = 0, H = 0, docH = 0, n = 0;
   const HARD = ".card,.solid,.btn,.stage,.heroStage,.where,.field,.chips button,footer,header,img";
+  // cards slide up 22px as they appear: use where they end up, and keep the slide path clear too
+  let seen; const slide = e => { const a = e.closest(".reveal"); if (!a) return [0, 0]; if (!seen.has(a)) { const m = getComputedStyle(a).transform; seen.set(a, [m === "none" ? 0 : new DOMMatrix(m).m42, 22]); } return seen.get(a); };
   function obstacles() {
-    const out = [], sy = scrollY, add = (r, up) => { if (r.width > 1 && r.height > 1) out.push([r.left, r.top + sy - up, r.right, r.bottom + sy]); };
+    seen = new Map();
+    // pinned bars count at their resting place, wherever the page is scrolled to
+    const pins = [...document.querySelectorAll(".top,.tools")]; pins.forEach(e => e.style.position = "static");
+    const out = [], sy = scrollY, add = (r, e) => { if (r.width < 2 || r.height < 2) return; const [o, d] = slide(e); out.push([r.left, r.top + sy - o, r.right, r.bottom + sy - o + d]); };
     document.querySelectorAll("main,.top,.end").forEach(root => {
-      root.querySelectorAll(HARD).forEach(e => { const p = e.parentElement.closest(HARD); if (!p || !root.contains(p)) add(e.getBoundingClientRect(), e.closest(".pre") ? 24 : 0); });
-      if (root.matches(HARD) || root.className === "top") add(root.getBoundingClientRect(), 0);
+      root.querySelectorAll(HARD).forEach(e => { const p = e.parentElement.closest(HARD); if (!p || !root.contains(p)) add(e.getBoundingClientRect(), e); });
+      if (root.matches(HARD) || root.className === "top") add(root.getBoundingClientRect(), root);
       const w = document.createTreeWalker(root, 4), rg = document.createRange();
-      while (w.nextNode()) { const t = w.currentNode; if (!t.data.trim() || t.parentElement.closest(HARD)) continue; rg.selectNodeContents(t); for (const r of rg.getClientRects()) add(r, 0); }
+      while (w.nextNode()) { const t = w.currentNode; if (!t.data.trim() || t.parentElement.closest(HARD)) continue; rg.selectNodeContents(t); for (const r of rg.getClientRects()) add(r, t.parentElement); }
     });
+    pins.forEach(e => e.style.position = "");
     return out;
   }
   const seed = (x, y) => { const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return s - Math.floor(s); };
+  // canvas is sized in real pixels, so it never stretches when a phone's address bar hides
+  let VW = 0; function fit() { if (innerHeight === H && innerWidth === VW) return; H = innerHeight; VW = innerWidth; cvs.style.width = VW + "px"; cvs.style.height = H + "px"; R.setSize(VW, H, false); cam.aspect = VW / H; cam.fov = 2 * Math.atan(H / 2 / D) * 180 / Math.PI; cam.position.z = D; cam.updateProjectionMatrix(); }
   function layout() {
-    W = document.documentElement.clientWidth; H = innerHeight; docH = document.querySelector(".end").getBoundingClientRect().top + scrollY;
-    R.setSize(innerWidth, H, false); cam.aspect = innerWidth / H; cam.fov = 2 * Math.atan(H / 2 / D) * 180 / Math.PI; cam.position.z = D; cam.updateProjectionMatrix();
+    W = document.documentElement.clientWidth; docH = document.querySelector(".end").getBoundingClientRect().top + scrollY; fit();
     const obs = obstacles(), max = small ? 40 : Math.min(84, W * .055), min = small ? 21 : 38;
     // the right edge stays free for the WhatsApp button
     const room = (x, y) => { let d = Math.min(x, W - 84 + GAP - x, y, docH - y); for (const o of obs) { const dx = Math.max(o[0] - x, 0, x - o[2]), dy = Math.max(o[1] - y, 0, y - o[3]); if (dx < d && dy < d) d = Math.min(d, Math.hypot(dx, dy)); } return d - GAP - BOB; };
@@ -44,12 +51,14 @@
     }
   }
   let tm; const later = () => { clearTimeout(tm); tm = setTimeout(layout, 160); };
-  new ResizeObserver(later).observe(document.querySelector("main")); addEventListener("resize", later);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later); layout();
+  { const ro = new ResizeObserver(later); document.querySelectorAll("main,main section,.hero .wrap>div").forEach(e => ro.observe(e)); } addEventListener("resize", later);
+  addEventListener("load", later);
+  // place items only once the fonts are in, so text cannot grow into them afterwards
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layout); document.fonts.addEventListener("loadingdone", layout); } setTimeout(layout, 2500);
   window.BG3 = { items, obstacles, layout };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches; let last = performance.now(), t = 0;
   function frame(now) {
-    requestAnimationFrame(frame); const dt = Math.min((now - last) / 1000, .05); last = now; if (!still) t += dt; const sy = scrollY;
+    requestAnimationFrame(frame); const dt = Math.min((now - last) / 1000, .05); last = now; if (!still) t += dt; fit(); const sy = scrollY;
     for (const o of items) {
       const y = o.y - sy; o.g.visible = y > -o.r - 9 && y < H + o.r + 9; if (!o.g.visible) continue;
       o.s = still ? 1 : Math.min(1, o.s + dt * 1.8); o.g.scale.setScalar(o.r * (1 - Math.pow(1 - o.s, 3)) || .001);

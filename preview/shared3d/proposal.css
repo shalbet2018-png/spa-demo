@@ -44,3 +44,4 @@ html.pdf .fin{padding:24px 28px}html.pdf .fin p{margin:0}
 html.pdf .shelf .stage{height:170px}
 html.pdf .calc .big{font-size:36px}html.pdf .calc .r{font-size:15px}html.pdf .calc{padding:22px}
 .nb{white-space:nowrap}
+.calc .r b{flex:none;max-width:62%}
