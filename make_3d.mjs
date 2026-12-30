@@ -56,7 +56,7 @@ const S = [{
   mH: "Prices and classes", mP: "For you and for the children. Choose what suits you, pick a start date and sign up on WhatsApp.", ph: "Search: karate, monthly, morning…",
   p: {
     title: "How a website brings more members to Body and Spirit Gym", h1: "How your own website brings in more <em>members and more children.</em>",
-    intro: "I went through your Google listing, photos and reviews. You have what most gyms around Thika Road don't: real turf, kids' karate, football and trainers people praise again and again. But almost none of that shows up when someone searches. Here is how a website fixes that, and what I'd build for each point.",
+    intro: "I went through your Google listing, photos and reviews. You have a lot to show: real turf, kids' karate, football and trainers people praise again and again. But almost none of that shows up when someone searches. Here is how a website fixes that, and what I'd build for each point.",
     facts: ["★ 4.4 · 42 Google reviews", "Kahawa Sukari", "Open from 5 am"],
     ways: [
       [1, "Someone asked your prices in public. No one answered", "One of your Google reviews is simply a person asking for pricing. It's been sitting there since 2023, and everyone who reads your reviews sees it unanswered.", "a clear price page, a reply on that review with the link, and one link you can send to everyone who asks."],
@@ -88,7 +88,7 @@ const S = [{
 <div class="card reveal"><h3>The vibe</h3><p>Friendly, full of energy and well run. People come back because of who's in the room.</p></div>
 <div class="card reveal"><h3>The equipment</h3><p>Everything you need under one roof, and right by the road so it's easy to reach before or after work.</p></div></div></div></section>`,
   visitH: "Right on Magadi Road", dl: [["Where", "Think Twice, Olerai, Magadi Road, Ongata Rongai"], ["Hours", "Mon and Tue from 5 am to 9 pm<br>Wed and Thu open 24 hours<br>Fri 5 am to 8 pm, Sat 6 am to noon<br><small class=\"mut\">As shown on Google today</small>"]], q: "Kings and Queens gym Ongata Rongai",
-  mH: "Memberships", mP: "No hidden fees. Choose a membership or a session, pick your start date and join on WhatsApp.", ph: "Search: monthly, personal, class…",
+  mH: "Memberships", mP: "Choose a membership or a session, pick your start date and join on WhatsApp.", ph: "Search: monthly, personal, class…",
   p: {
     title: "How a website brings more members to Kings and Queens Gym", h1: "How your own website signs up more <em>Kings and Queens.</em>",
     intro: "I went through your Google listing, photos and reviews. 4.9 stars from 65 people is rare; most gyms would pay for that. But when someone reads those reviews and wants to join, there's nothing to tap. Here is how a website turns that reputation into members, and what I'd build for each point.",
