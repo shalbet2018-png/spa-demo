@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precise Nail Bar | Nails in Ongata Rongai</title>
+<meta name="description" content="Gel, acrylics, pedicures and nail art in Ongata Rongai. Design your set, see the price and book on WhatsApp.">
+<meta property="og:title" content="Precise Nail Bar | Nails in Ongata Rongai">
+<meta property="og:description" content="Gel, acrylics, pedicures and nail art in Ongata Rongai. Design your set, see the price and book on WhatsApp.">
+<meta property="og:image" content="https://shalbet2018-png.github.io/spa-demo/preview/precisenailbar/assets/share.jpg">
+<meta name="theme-color" content="#141012">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../shared3d/site.css?v=2"><link rel="stylesheet" href="assets/brand.css">
+</head>
+<body>
+<canvas id="bg3d" data-mode="home" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="./">Precise<small class="hide-s">NAIL BAR · RONGAI</small></a>
+<nav aria-label="Main"><a href="./" class="hide-s" aria-current="page">Home</a><a href="menu/">Treatments</a><a href="#build" class="hide-s">Design a set</a><a href="#visit" class="hide-s">Visit</a>
+<button class="btn cartBtn" data-bag>Booking<b data-count style="display:none">0</b></button></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div><span class="where">Ongata Rongai · Mon to Sat, 8 am to 8:30 pm</span><h1>Nails done with <em>precision.</em></h1><p class="lead">Gel, acrylics, pedicures and hand-painted art in a calm, red-velvet salon in Rongai. Design your set, see the price, and book your chair on WhatsApp.</p>
+<div class="ctas"><a class="btn b-acc" href="menu/">See treatments</a><a class="btn b-line" href="#build">Design my set</a></div>
+<div class="stats"><div class="card"><b>4.2★</b><small>30 Google reviews</small></div><div class="card"><b>6 days</b><small>a week, till 8:30 pm</small></div><div class="card"><b>Rongai</b><small>just off Magadi Road</small></div></div></div>
+<div class="heroStage" aria-hidden="true"><div class="p3d" data-id='{"k":"nails","shape":"almond","len":"long","art":"floral","col":"#c8102e"}'></div></div></div></section>
+<section style="padding-top:20px"><div class="wrap"><h2>What most people book</h2><div class="grid picks" id="picks"></div><p style="margin:22px 0 0"><a class="btn b-line" href="menu/">See everything and prices</a></p></div></section>
+<section class="solid" id="build"><div class="wrap bld"><div><h2>Design your set, then see it turn</h2><p class="mut">Pick a shape, length, colour and art. The nails update as you choose, with the price, so there are no surprises in the chair.</p><div id="qs"></div></div>
+<div class="plan" aria-live="polite"><div class="stage"><div class="p3d" data-id="live"></div></div><h3 id="planT"></h3><ul id="planL"></ul><div class="tot" id="planS"></div><button class="btn b-acc" id="planA" style="width:100%">Add this set to my booking</button><p class="fine" id="planN" style="margin-top:10px"></p></div></div></section>
+<section><div class="wrap"><h2>Make your set last</h2><div class="grid three">
+<div class="card reveal"><h3>Before you come</h3><p>Wearing old gel or acrylic? Add removal to your booking so we set aside the time to take it off gently.</p></div>
+<div class="card reveal"><h3>In the chair</h3><p>If anything stings or feels hot, tell us and we stop straight away. Your natural nail comes first.</p></div>
+<div class="card reveal"><h3>At home</h3><p>Cuticle oil every night, gloves for washing up, and never peel gel off. Book a refill at two to three weeks.</p></div></div></div></section>
+<section id="visit" style="padding-top:0"><div class="wrap grid two2"><div class="card"><h2>Find us in Rongai</h2><dl><dt>Where</dt><dd>Ongata Rongai, off Magadi Road</dd><dt>Hours</dt><dd>Mon to Sat, 8 am to 8:30 pm. Closed Sunday.</dd><dt>Phone</dt><dd><a href="tel:+254789866882">0789 866882</a></dd></dl><div class="ctas"><a class="btn b-wa" href="https://wa.me/254789866882?text=Hello%20Precise%20Nail%20Bar!">Chat on WhatsApp</a><a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=Precise%20Nail%20Bar%20Ongata%20Rongai" target="_blank" rel="noopener">Directions</a></div></div>
+<a class="card mapc" href="https://www.google.com/maps/search/?api=1&query=Precise%20Nail%20Bar%20Ongata%20Rongai" target="_blank" rel="noopener"><span>Precise Nail Bar: open the map</span></a></div></section>
+</main>
+<footer class="end"><div class="wrap"><span>Precise Nail Bar · Ongata Rongai, off Magadi Road</span><span>Preview by Shaldan. Prices are examples until the business confirms them.</span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../shared3d/models.js"></script>
+<script src="assets/data.js"></script>
+<script src="../shared3d/site.js"></script>
+<script>shell(); $("#picks").innerHTML = ["gelpolish","acrylic","pedi","marble"].map(byId).map(card).join(""); builder(); reveal();</script>
+<script src="../shared3d/bg.js"></script><script src="../shared3d/viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* Precise Nail Bar: crimson script on white from the reception desk, red velvet chairs, teal cushions, black feature wall */
+:root{--ink:#1b1214;--mut:#6a5a5d;--acc:#c0102b;--onacc:#fff;--acc2:#141012;--onacc2:#fff;--emc:#c0102b;--acctext:#a80d25;--head:#141012;--onhead:#fff;--headhov:#33272a;--markacc:#ff5a70;
+--card:rgba(255,255,255,.86);--solidcard:#fff;--line:#eadfe0;--line2:#dccdcf;--panel:#8f0c20;--onpanel:#fff;--panelmut:#ffd3d9;--panelline:#e0808e;
+--r:22px;--r2:12px;--rb:999px;--disp:"Playfair Display",Georgia,serif;--dw:700;--sans:"Figtree",system-ui,sans-serif;--mark:italic 700 30px "Playfair Display",Georgia,serif;
+--page:radial-gradient(900px 600px at 90% 0,#ffe9ec 0,transparent 65%),radial-gradient(800px 600px at 0 75%,#dff0f0 0,transparent 60%),#fffafa fixed}
+h1 em,h2 em{font-style:italic}
+.solid{background:linear-gradient(150deg,#a80d25,#730817)}.solid .chips button:not(.sw)[aria-pressed=true]{background:#fff;color:#8f0c20;border-color:#fff}

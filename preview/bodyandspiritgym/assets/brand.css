@@ -1,0 +1,9 @@
+/* Body and Spirit Gym: turf green, steel-sheet walls, black, and the red from their "No more excuses" board */
+:root{--ink:#14181a;--mut:#535c60;--acc:#6bbf2b;--onacc:#0e1607;--acc2:#d8321f;--onacc2:#fff;--emc:#2f6f0f;--acctext:#2f6f0f;--head:#14181a;--onhead:#fff;--headhov:#2c3336;--markacc:#8fdc4e;
+--card:rgba(255,255,255,.9);--solidcard:#fff;--line:#d3d9db;--line2:#bcc4c7;--panel:#1d4d10;--onpanel:#fff;--panelmut:#d5efc2;--panelline:#79a968;
+--r:12px;--r2:8px;--rb:8px;--disp:Archivo,Arial,sans-serif;--dw:900;--track:-.02em;--sans:Archivo,Arial,sans-serif;--mark:900 22px Archivo,Arial,sans-serif;
+--page:repeating-linear-gradient(90deg,#eceff0 0 30px,#f1f3f4 30px 36px,#f5f7f7 36px 66px,#eff2f2 66px 72px) fixed}
+h1,h2{font-stretch:115%}
+.solid{background:repeating-linear-gradient(100deg,#1d4d10 0 120px,#245c14 120px 240px)}
+.hero h1,.hero .lead{max-width:15em}.hero .lead{max-width:34em;font-weight:500}
+@media(max-width:420px){.hero h1{font-size:36px}.brand{font-size:19px}.bld .chips{max-width:100%}}

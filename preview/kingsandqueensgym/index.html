@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kings and Queens Gym | Gym on Magadi Road, Rongai</title>
+<meta name="description" content="Rongai's 4.9-star gym on Magadi Road. Memberships, coaching and classes. Build your plan and join on WhatsApp.">
+<meta property="og:title" content="Kings and Queens Gym | Gym on Magadi Road, Rongai">
+<meta property="og:description" content="Rongai's 4.9-star gym on Magadi Road. Memberships, coaching and classes. Build your plan and join on WhatsApp.">
+<meta property="og:image" content="https://shalbet2018-png.github.io/spa-demo/preview/kingsandqueensgym/assets/share.jpg">
+<meta name="theme-color" content="#d3121f">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap">
+<link rel="stylesheet" href="../shared3d/site.css?v=2"><link rel="stylesheet" href="assets/brand.css">
+</head>
+<body>
+<canvas id="bg3d" data-mode="home" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="./">Kings <i>&amp;</i> Queens<small class="hide-s">GYM · RONGAI · SINCE 2017</small></a>
+<nav aria-label="Main"><a href="./" class="hide-s" aria-current="page">Home</a><a href="menu/">Memberships</a><a href="#build" class="hide-s">Load the bar</a><a href="#visit" class="hide-s">Visit</a>
+<button class="btn cartBtn" data-bag>My plan<b data-count style="display:none">0</b></button></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div><span class="where">Think Twice, Olerai · Magadi Road, Rongai</span><h1>Train like <em>royalty.</em></h1><p class="lead">Red walls, heavy plates and trainers who watch every rep. Helping Rongai get stronger since 2017. First day or fiftieth plate, there's a place for you on this floor.</p>
+<div class="ctas"><a class="btn b-acc" href="menu/">See memberships</a><a class="btn b-line" href="#build">Load the bar</a></div>
+<div class="stats"><div class="card"><b>4.9★</b><small>65 Google reviews</small></div><div class="card"><b>2017</b><small>training Rongai since</small></div><div class="card"><b>5 am</b><small>early start, Mon to Fri</small></div></div></div>
+<div class="heroStage" aria-hidden="true"><div class="p3d" data-id='{"k":"plate","kg":25,"pair":10}'></div></div></div></section>
+<section style="padding-top:20px"><div class="wrap"><h2>Pick your throne</h2><div class="grid picks" id="picks"></div><p style="margin:22px 0 0"><a class="btn b-line" href="menu/">See everything and prices</a></p></div></section>
+<section class="solid" id="build"><div class="wrap bld"><div><h2>Load the bar. Get your plan.</h2><p class="mut">Choose your goal, your days and what you bench today. We load the bar and lay out your week.</p><div id="qs"></div></div>
+<div class="plan" aria-live="polite"><div class="stage"><div class="p3d" data-id="live"></div></div><h3 id="planT"></h3><ul id="planL"></ul><div class="tot" id="planS"></div><button class="btn b-acc" id="planA" style="width:100%">Start with this plan</button><p class="fine" id="planN" style="margin-top:10px"></p></div></div></section>
+<section><div class="wrap"><h2>What Rongai says about us</h2><p class="lead mut">The things people mention most in 65 Google reviews.</p><div class="grid three">
+<div class="card reveal"><h3>The trainers</h3><p>Mentioned more than anything else. They know their work and correct your form before it becomes an injury.</p></div>
+<div class="card reveal"><h3>The vibe</h3><p>Friendly, full of energy and well run. People come back because of who's in the room.</p></div>
+<div class="card reveal"><h3>The equipment</h3><p>Everything you need under one roof, and right by the road so it's easy to reach before or after work.</p></div></div></div></section>
+<section id="visit" style="padding-top:0"><div class="wrap grid two2"><div class="card"><h2>Right on Magadi Road</h2><dl><dt>Where</dt><dd>Think Twice, Olerai, Magadi Road, Ongata Rongai</dd><dt>Hours</dt><dd>Mon and Tue from 5 am to 9 pm<br>Wed and Thu open 24 hours<br>Fri 5 am to 8 pm, Sat 6 am to noon<br><small class="mut">As shown on Google today</small></dd><dt>Phone</dt><dd><a href="tel:+254721762248">0721 762248</a></dd></dl><div class="ctas"><a class="btn b-wa" href="https://wa.me/254721762248?text=Hello%20Kings%20and%20Queens%20Gym!">Chat on WhatsApp</a><a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=Kings%20and%20Queens%20gym%20Ongata%20Rongai" target="_blank" rel="noopener">Directions</a></div></div>
+<a class="card mapc" href="https://www.google.com/maps/search/?api=1&query=Kings%20and%20Queens%20gym%20Ongata%20Rongai" target="_blank" rel="noopener"><span>Kings and Queens Gym: open the map</span></a></div></section>
+</main>
+<footer class="end"><div class="wrap"><span>Kings and Queens Gym · Think Twice, Olerai, Magadi Road, Ongata Rongai</span><span>Preview by Shaldan. Prices are examples until the business confirms them.</span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../shared3d/models.js"></script>
+<script src="assets/data.js"></script>
+<script src="../shared3d/site.js"></script>
+<script>shell(); $("#picks").innerHTML = ["month","couple","pt1","start"].map(byId).map(card).join(""); builder(); reveal();</script>
+<script src="../shared3d/bg.js"></script><script src="../shared3d/viewer.js"></script>
+</body>
+</html>
