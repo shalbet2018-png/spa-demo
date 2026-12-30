@@ -167,14 +167,14 @@ const head = (s, up, title, desc, extra = "") => `<!DOCTYPE html>
 ${extra}<link rel="icon" href="${up}assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${s.fonts}&display=swap">
-<link rel="stylesheet" href="${up}../shared3d/site.css?v=2"><link rel="stylesheet" href="${up}assets/brand.css">
+<link rel="stylesheet" href="${up}../shared3d/site.css?v=3"><link rel="stylesheet" href="${up}assets/brand.css?v=3">
 `;
 const bar = (s, up, on) => `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="${up || "./"}">${s.mark}<small class="hide-s">${s.sub}</small></a>
 <nav aria-label="Main"><a href="${up || "./"}" class="hide-s"${on === "home" ? ' aria-current="page"' : ""}>Home</a><a href="${up}menu/"${on === "menu" ? ' aria-current="page"' : ""}>${s.menuNav}</a><a href="${up}#build" class="hide-s">${s.buildNav}</a><a href="${up}#visit" class="hide-s">Visit</a>
 <button class="btn cartBtn" data-bag>${s.bag}<b data-count style="display:none">0</b></button></nav></div></header>`;
 const foot = s => `<footer class="end"><div class="wrap"><span>${s.name} · ${s.dl[0][1]}</span><span>Preview by Shaldan. Prices are examples until the business confirms them.</span></div></footer>`;
-const libs = up => `${THREE_JS}\n<script src="${up}../shared3d/models.js"></script>\n<script src="${up}assets/data.js"></script>\n<script src="${up}../shared3d/site.js"></script>`;
+const libs = up => `${THREE_JS}\n<script src="${up}../shared3d/models.js?v=3"></script>\n<script src="${up}assets/data.js?v=3"></script>\n<script src="${up}../shared3d/site.js?v=3"></script>`;
 const p3 = m => `<div class="p3d" data-id='${JSON.stringify(m)}'></div>`;
 
 for (const s of S) {
@@ -198,7 +198,7 @@ ${s.extra}
 ${foot(s)}
 ${libs("")}
 <script>shell(); $("#picks").innerHTML = ${JSON.stringify(s.picks)}.map(byId).map(card).join(""); builder(); reveal();</script>
-<script src="../shared3d/bg.js"></script><script src="../shared3d/viewer.js"></script>
+<script src="../shared3d/bg.js?v=3"></script><script src="../shared3d/viewer.js?v=3"></script>
 </body>
 </html>
 `);
@@ -212,12 +212,12 @@ ${bar(s, "../", "menu")}
 ${foot(s)}
 ${libs("../")}
 <script>shell(); menu();</script>
-<script src="../../shared3d/bg.js"></script><script src="../../shared3d/viewer.js"></script>
+<script src="../../shared3d/bg.js?v=3"></script><script src="../../shared3d/viewer.js?v=3"></script>
 </body>
 </html>
 `);
   const P = s.p, k = P.pk, li = a => a.map(x => `<li>${x}</li>`).join("");
-  writeFileSync(`preview/${s.slug}/proposal/index.html`, `${head(s, "../", P.title, `Proposal for ${s.name}: how a website brings in more customers, what we build, and what it costs.`, `<meta name="robots" content="noindex">\n`)}<link rel="stylesheet" href="../../shared3d/proposal.css">
+  writeFileSync(`preview/${s.slug}/proposal/index.html`, `${head(s, "../", P.title, `Proposal for ${s.name}: how a website brings in more customers, what we build, and what it costs.`, `<meta name="robots" content="noindex">\n`)}<link rel="stylesheet" href="../../shared3d/proposal.css?v=5">
 </head>
 <body>
 <header class="phero solid"><div class="wrap"><div><div class="kick">Website proposal for ${s.name}</div><h1>${P.h1.replace(/<\/?em>/g, "")}</h1><p>${P.intro}</p><div class="meta"><span>Prepared by Shaldan, 30 December 2026</span>${P.facts.map(f => `<span>${f}</span>`).join("")}</div></div><div class="heroStage" aria-hidden="true">${p3(s.hero)}</div></div></header>
@@ -234,16 +234,16 @@ ${libs("../")}
 <div class="card pk rec"><span class="tag">My pick for you</span><h3>Business</h3><div class="price">KSh 30,000</div><p class="mut">The site in your preview, on your own address.</p><ul>${li(["<b>Everything in Starter</b>", "Your own web address, first year included", ...k.biz, "3D home page and spinning menu", "2 rounds of changes, live in 7 days"])}</ul></div>
 <div class="card pk"><h3>Premium</h3><div class="price">KSh 45,000</div><p class="mut">To grow faster on Google.</p><ul>${li(["<b>Everything in Business</b>", ...k.prem, "Your own email address", "Visitor report each month for 3 months", "3 rounds of changes, live in 10 days"])}</ul></div>
 <div class="card pk"><h3>Signature</h3><div class="price">KSh 60,000</div><p class="mut">The full brand, done for you.</p><ul>${li(["<b>Everything in Premium</b>", ...k.sig, "All the writing done for you", "3 months of maintenance included", "Unlimited changes before launch, live in 14 days"])}</ul></div></div>
-<div class="x2"><div class="card"><h3>Maintenance: KSh 5,000, only when you need it</h3><p>No monthly fee. When you want new prices, photos or an offer, message me and I update it within 48 hours. Your web address renews at about KSh 1,500 a year from year two.</p></div><div class="card"><h3>Payment in two halves</h3><p>50% to start and 50% when your site is live. M-PESA is fine.</p></div></div></div></section>
+<div class="x2"><div class="card"><h3>Maintenance: KSh 5,000, only when you need it</h3><p>No monthly fee. When you want new prices, photos or an offer, message me and I update it within 48 hours. Your web address renews at about KSh 1,500 a year from year two.</p></div><div class="card"><h3>Payment in two halves</h3><p>50% to start and 50% when your site is live. <span class="nb">M-PESA</span> is fine.</p></div></div></div></section>
 <section><div class="wrap math"><div><h2>Live in 5 to 14 days</h2><ol class="time"><li><b>Day 0</b><span>You choose a package, send your price list and pay the deposit.</span></li><li><b>Day 2</b><span>You see your site with your real details, on your phone.</span></li><li><b>Next</b><span>I make your changes.</span></li><li><b>Launch</b><span>Your site goes live and gets linked from Google and WhatsApp.</span></li></ol></div><div><h2>What I need from you</h2><ul class="ticks">${li(P.need)}</ul></div></div></section>
-<section><div class="wrap"><div class="fin solid"><h2>Ready to start?</h2><p>Reply on WhatsApp with <b>Starter</b>, <b>Business</b>, <b>Premium</b> or <b>Signature</b>, and I'll send the M-PESA details and a short checklist. If you'd like something changed in the preview first, just tell me.</p><a class="btn b-line noprint" href="../">Open your preview again</a></div></div></section>
+<section><div class="wrap"><div class="fin solid"><h2>Ready to start?</h2><p>Reply on WhatsApp with <b>Starter</b>, <b>Business</b>, <b>Premium</b> or <b>Signature</b>, and I'll send the <span class="nb">M-PESA</span> details and a short checklist. If you'd like something changed in the preview first, just tell me.</p><a class="btn b-line noprint" href="../">Open your preview again</a></div></div></section>
 <section id="work" style="border:0"><div class="wrap"><h2>Work I've done</h2><p class="lead">Tap any of these to open it. Design previews are concepts I built to show a business what its site could be, so some prices and items in them are samples.</p>
 <div class="works">${WORK.map(([w, n, d, st]) => `<a class="card work" href="../../${w}/"><img src="../../shared3d/work/${w}.jpg" alt="${n.replace("&", "&amp;")} website" width="640" height="400"><div><span class="st">${st}</span><b>${n.replace("&", "&amp;")}</b><small>${d}</small></div></a>`).join("\n")}</div></div></section>
 </main>
 <footer class="end"><div class="wrap"><span>Prepared by Shaldan for ${s.name}</span><span>Prices valid for 30 days</span></div></footer>
 ${libs("../")}
 <script>$("#shelf").innerHTML = ${JSON.stringify(P.shelf)}.map(id => '<div class="stage"><div class="p3d" data-id="' + id + '"></div></div>').join("");</script>
-<script src="../../shared3d/viewer.js"></script>
+<script src="../../shared3d/viewer.js?v=3"></script><script src="../../shared3d/pdf.js?v=3"></script>
 </body>
 </html>
 `);

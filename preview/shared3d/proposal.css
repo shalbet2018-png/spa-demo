@@ -21,4 +21,26 @@ ol.time{list-style:none;padding:0;margin:0}ol.time li{display:grid;grid-template
 .work{display:flex;flex-direction:column;text-decoration:none;overflow:hidden;background:var(--solidcard)}.work img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
 .work div{padding:14px 16px 16px}.work b{font-size:17px;display:block}.work small{color:var(--mut);display:block;margin-top:3px}.work .st{font-weight:700;font-size:13px;color:var(--acctext)}.work:hover b{text-decoration:underline}
 .end{padding-bottom:26px}
-@media print{@page{size:A4;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{font-size:14px}body{background:var(--solidcard)}#view3d,.noprint{display:none!important}main section{padding:24px 0}.phero{padding:26px 0}.phero .wrap,.math{grid-template-columns:1.2fr .8fr}.phero .heroStage{height:240px;order:0}.ways,.plans,.x2{grid-template-columns:1fr 1fr;gap:10px}.works{grid-template-columns:repeat(4,1fr);gap:8px}.way,.pk,.calc,.work,.x2>div,.fin,ol.time li,.shelf{break-inside:avoid}h2,.kick,.lead{break-after:avoid}.shelf .stage{height:140px}}
+@media print{@page{size:A4}body:not(.x){padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{font-size:14px}body{background:var(--solidcard)}#view3d,.noprint{display:none!important}main section{padding:24px 0}.phero{padding:26px 0}.phero .wrap,.math{grid-template-columns:1.2fr .8fr}.phero .heroStage{height:240px;order:0}.ways,.plans,.x2{grid-template-columns:1fr 1fr;gap:10px}.works{grid-template-columns:repeat(4,1fr);gap:8px}.way,.pk,.calc,.work,.x2>div,.fin,ol.time li,.shelf{break-inside:avoid}h2,.kick,.lead{break-after:avoid}.shelf .stage{height:140px}}
+/* A4 pages for the PDF (?pdf) */
+html.pdf{--w:794px}
+html.pdf body{width:var(--w);background:none}html.pdf body::before,html.pdf .noprint,html.pdf .card::after{display:none!important}
+html.pdf .pg{position:relative;width:var(--w);height:1122px;overflow:hidden;background:var(--page);background-attachment:scroll!important;break-after:page;break-inside:avoid;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.pdf .pg:last-child{break-after:auto}
+html.pdf .pg::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--gridc) 1px,transparent 1px) 0 0/62px 62px,linear-gradient(90deg,var(--gridc) 1px,transparent 1px) 0 0/62px 62px;opacity:.7}
+html.pdf .in{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding-bottom:26px}
+html.pdf main section{padding:16px 0;border:0}html.pdf .wrap{padding:0 40px}
+html.pdf .card,html.pdf .btn,html.pdf .fin{box-shadow:none}
+html.pdf .pf{position:absolute;left:40px;right:40px;bottom:14px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+html.pdf .p1 .in{padding:0}html.pdf .p1 .phero{flex:1;display:flex;padding:0}html.pdf .p1 .wrap{display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%;padding:0 58px 40px}
+html.pdf .p1 .heroStage{order:-1;height:500px;width:100%}html.pdf .p1 h1{font-size:54px}html.pdf .p1 .pf{color:var(--panelmut)}html.pdf .p1 .kick{font-size:17px}html.pdf .p1 .meta{margin-top:24px}
+html.pdf .ways{grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}html.pdf .way{padding:15px 17px}html.pdf .way p{font-size:14.5px;line-height:1.45}html.pdf .way .do{margin-top:9px;padding-top:9px}html.pdf .way .fl{margin-bottom:7px}
+html.pdf .math{grid-template-columns:1fr 1fr;gap:26px}html.pdf .calc .r b,html.pdf .calc .big{white-space:nowrap}html.pdf .calc .r b{text-align:right}
+html.pdf .plans{grid-template-columns:1fr 1fr;gap:12px}html.pdf .x2{grid-template-columns:1fr 1fr}
+html.pdf .works{grid-template-columns:repeat(4,1fr);gap:10px}html.pdf .work div{padding:10px 12px 12px}html.pdf .work b{font-size:14.5px}html.pdf .work small{font-size:12px}
+html.pdf .fin{padding:24px 28px}html.pdf .fin p{margin:0}
+@page{margin:0}
+@media print{html.pdf{font-size:16px}html.pdf .phero .wrap{grid-template-columns:none}html.pdf .phero .heroStage{height:500px;order:-1}html.pdf .shelf .stage{height:170px}html.pdf .works{gap:10px}}
+html.pdf .shelf .stage{height:170px}
+html.pdf .calc .big{font-size:36px}html.pdf .calc .r{font-size:15px}html.pdf .calc{padding:22px}
+.nb{white-space:nowrap}

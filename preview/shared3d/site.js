@@ -59,6 +59,9 @@ function paint() {
 let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1700); }
 function demo(text, call) { $("#toast").classList.remove("on"); $("#mT").textContent = call ? "On your real site, this button calls you" : "On your real site, this opens WhatsApp"; $("#mP").hidden = $("#mM").hidden = !!call; $("#mM").textContent = text; $("#modal").style.display = "grid"; $("#mX").focus(); }
 function shut() { $("#modal").style.display = "none"; }
+/* scroll progress line, and light that follows the pointer on cards */
+addEventListener("scroll", () => { const d = document.documentElement, t = $(".top"); if (t) t.style.setProperty("--read", Math.min(1, scrollY / Math.max(1, d.scrollHeight - innerHeight))); }, { passive: true });
+addEventListener("pointermove", e => { const c = e.target.closest && e.target.closest(".card"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }, { passive: true });
 function reveal() { if (!("IntersectionObserver" in window)) return; const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.remove("pre"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -30px" }); $$(".reveal:not(.seen)").forEach(el => { el.classList.add("seen"); if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); io.observe(el); } }); }
 
 function menu() {

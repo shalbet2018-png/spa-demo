@@ -1,5 +1,5 @@
 /* Kings and Queens Gym: red walls and frames, black floor, white and yellow from their machine sign */
-:root{--ink:#f6f3f0;--mut:#b9b1ac;--acc:#d3121f;--onacc:#fff;--acc2:#f2e500;--onacc2:#111;--emc:#f2e500;--acctext:#f2e500;--head:#d3121f;--onhead:#fff;--headhov:#a30c17;--markacc:#f2e500;--focus:#fff;
+:root{--ring:#f2e500;--prog:#f2e500;--ink:#f6f3f0;--mut:#b9b1ac;--acc:#d3121f;--onacc:#fff;--acc2:#f2e500;--onacc2:#111;--emc:#f2e500;--acctext:#f2e500;--head:#d3121f;--onhead:#fff;--headhov:#a30c17;--markacc:#f2e500;--focus:#fff;
 --card:rgba(28,26,27,.88);--solidcard:#1c1a1b;--line:#3b3637;--line2:#57504f;--panel:#d3121f;--onpanel:#fff;--panelmut:#ffe0e0;--panelline:#ff9aa0;--field:#0f0e0f;--errc:#ff9c9c;
 --r:6px;--r2:4px;--rb:5px;--disp:Anton,Impact,sans-serif;--dw:400;--case:uppercase;--track:.01em;--sans:Barlow,system-ui,sans-serif;--mark:italic 400 25px Anton,Impact,sans-serif;
 --page:radial-gradient(1000px 700px at 85% 10%,#5c0a11 0,transparent 65%),linear-gradient(180deg,#141213,#0c0b0c) fixed}

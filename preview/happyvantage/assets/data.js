@@ -4,7 +4,7 @@ window.BIZ = {
   words: { bag: "My booking", total: "Total", add: "Add", added: "Added to your booking", send: "Send booking on WhatsApp", none: "Add at least one service first.", empty: "Nothing here yet. Add a wash from the menu, or build one on the home page.", msg: "I'd like to book:" },
   form: { date: "Day", time: "Time", times: ["6:00 am", "8:00 am", "10:00 am", "12 noon", "2:00 pm", "4:00 pm", "6:00 pm", "8:00 pm", "10:00 pm", "After midnight"], fine: "Open 24 hours. We confirm your slot on WhatsApp.", extra: { l: "Number plate (optional)", ph: "e.g. KDA 123A" } },
   variants: { opts: [{ n: "Saloon", type: "saloon", x: 1 }, { n: "SUV / pickup", type: "suv", x: 1.3 }, { n: "Van / matatu", type: "van", x: 1.6 }] },
-  float: [{ k: "bubble" }, { k: "bucket", col: "#0b5fa5" }, { k: "bubble" }, { k: "sprayer", col: "#2f9be0" }, { k: "car", col: "#e8481f" }, { k: "bubble" }, { k: "wheel" }, { k: "tin" }, { k: "bubble" }, { k: "car", type: "suv", col: "#0b5fa5", foam: 1 }],
+  float: [{ k: "bucket", col: "#0b5fa5" }, { k: "sprayer", col: "#2f9be0" }, { k: "car", col: "#e8481f" }, { k: "bubble" }, { k: "wheel" }, { k: "tin" }, { k: "car", type: "suv", col: "#0b5fa5", foam: 1 }],
   items: [
     { id: "body", n: "Body wash", c: "Wash", p: 300, t: "20 min", d: "Pressure rinse, shampoo, wheels and a hand dry.", m: { k: "bucket", col: "#0b5fa5" } },
     { id: "foam", n: "Snow foam wash", c: "Wash", p: 500, t: "30 min", d: "Thick foam lifts the grit before anyone touches your paint.", m: { k: "car", col: "#0b5fa5", foam: 1 } },
